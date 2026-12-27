@@ -34,7 +34,7 @@ Evidence and exact commands are recorded in `docs/evidence/` and `docs/COMBINED_
 - Repository adapter integration tests: 5 tests PASS.
 - Python compilation and dependency checks: see checkpoint.
 - Worker deployed-image and actual libass font-selection evidence: PENDING. Worker status does not advertise image or font selection details, and the handoff file is absent. No render was submitted.
-- Remote EDITROOM implementation commit: PASS. The final evidence/report commit is checked separately after push.
+- Remote EDITROOM implementation and evidence commits: PASS. The implementation commit was verified before the evidence update; the final remote `main` SHA was verified again after the evidence commit.
 - Cloud configuration: setup/start scripts and restricted egress are saved as draft revision 2; publication requires the environment owner. The currently running instance has not been updated to this draft.
 - Fresh-task restoration: PENDING owner publication and a new task.
 
