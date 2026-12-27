@@ -12,9 +12,9 @@
 | Skill 02 local synthetic preparation | PASS | Six synthetic clips prepared by local FFmpeg; zero worker calls and zero production renders. |
 | Local package and integration checks | PASS | Commands and counts below. |
 | Secret scan | PASS | 104 staged files scanned for private keys, access tokens, worker bearer literals, and OAuth refresh values; no credential patterns matched. The removed placeholder contained no secret-bearing content. |
-| Remote EDITROOM commit verified | PASS | Implementation SHA `0113b8a8bb89f0eefe4940e7a500cfa9d111b530` matched remote `main`; current-runtime evidence changes are pushed and rechecked separately. |
-| Cloud configuration saved and published | PENDING | Published version `cecfgver_6b31136cc1e4819f9866517711a0e098` is applied, but its network policy is unrestricted. Restricted egress is saved in draft revision 2 and needs publication. |
-| Fresh Cloud task started and verified | PENDING | The current task runs spec 24 and passed startup checks; a separate fresh task has not been verified. |
+| Remote EDITROOM commit verified | PASS | Remote `main` at `a26c0634f8cfeebf54d995b0fc111646b0d34fbb` was verified before this evidence refresh; the refresh is being pushed and will be checked against remote `main`. |
+| Cloud configuration saved and published | PENDING | Published version `cecfgver_6b311ca665a0819fa92e3b92689d3f34` is applied, but its network policy is unrestricted. Restricted egress is saved in draft revision 2 and needs publication. |
+| Fresh Cloud task started and verified | PENDING | Current runtime spec 27 passed checks; a separate fresh task has not been verified. |
 | Worker authenticated | PASS | Sanitized evidence in `docs/evidence/cloud-readiness.json`. |
 | Google read operations | PASS | Registry tabs/headers, 720 CCE/CSE joins, 720 audio and 24 video metadata reads, selected linked Docs, four live account IDs, and output folder read. |
 | Three-skill contract integration | PASS | Repository tests verify Skill 01 decision validation and Skill 02 receipt to Skill 03 contract. |
@@ -39,6 +39,6 @@ git diff --cached --check -> PASS (CRLF package files and whitespace-preserved f
 ## Owner actions still needed
 
 1. Attach `A3_EDIT_ROOM_FFMPEG_CLOUD_TOKEN_HANDOFF_2026-12-27.md` if its worker image/font evidence is needed for the next authorized render phase. The required evidence fields are listed in `docs/A3_SKILLS_CLOUD_SETUP.md`.
-2. Publish restricted draft revision 2 and start a separate fresh task. The current spec 24 runtime passed checks but has unrestricted networking and is not separate fresh-task evidence.
+2. Publish restricted draft revision 2 and start a separate fresh task. The current spec 27 runtime passed checks but has unrestricted networking and is not separate fresh-task evidence.
 
 No production pilot is authorized by this checkpoint.

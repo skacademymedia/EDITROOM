@@ -9,7 +9,7 @@ The approved three-skill packages were installed directly into `skacademymedia/E
 - Repository: `skacademymedia/EDITROOM`
 - Target branch at start: `main`
 - Starting commit and remote `main`: `28f12b856e7b962cd4d01f44a76a2d29d7db2c2b`
-- Implementation commit `fac3e20b70beb5516e5747fb8293788d18d77de9` was pushed to `main`; the remote SHA matched and all three skill entry points and integration files were verified at that remote ref.
+- Current local and remote `main` are both `a26c0634f8cfeebf54d995b0fc111646b0d34fbb`; all three skill entry points and integration files are present at that remote ref.
 - Installed skill directories: `.agents/skills/a3-editorial-intelligence/`, `.agents/skills/a3-ffmpeg-execution/`, `.agents/skills/a3-content-registry-delivery/`
 - Package archive hashes, file inventories, manifest results, and font hashes: `docs/PACKAGE_PROVENANCE.json`
 - Complete delivery package manifest: 30 entries verified; all matched size and SHA-256.
@@ -34,9 +34,9 @@ Evidence and exact commands are recorded in `docs/evidence/` and `docs/COMBINED_
 - Repository adapter integration tests: 5 tests PASS.
 - Python compilation and dependency checks: see checkpoint.
 - Worker deployed-image and actual libass font-selection evidence: PENDING. Worker status does not advertise image or font selection details, and the handoff file is absent. No render was submitted.
-- Remote EDITROOM implementation and evidence commits: PASS. The implementation commit was verified before the evidence update; the final remote `main` SHA was verified again after the evidence commit.
-- Cloud config version `cecfgver_6b31136cc1e4819f9866517711a0e098` is published and applied at spec 24. The published policy is unrestricted; restricted egress is saved in a new draft revision 2 and needs publication.
-- The current spec 24 runtime passed all saved startup and read-only checks. A distinct fresh task remains unverified.
+- Remote EDITROOM implementation is verified at `a26c0634f8cfeebf54d995b0fc111646b0d34fbb`. This spec 27 evidence refresh is being committed and will be verified on remote `main` after push.
+- Cloud config version `cecfgver_6b311ca665a0819fa92e3b92689d3f34` is published and applied at spec 27. The published policy is unrestricted; restricted egress is saved in draft revision 2 and needs publication.
+- The current spec 27 runtime passed startup checks, 64 unit tests, synthetic preparation, worker authentication, and Google read-only qualification. A distinct fresh task remains unverified; see `docs/evidence/spec-27-rerun.md`.
 
 ## Production counts
 
