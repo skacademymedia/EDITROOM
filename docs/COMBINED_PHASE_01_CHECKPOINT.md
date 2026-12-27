@@ -12,8 +12,8 @@
 | Skill 02 local synthetic preparation | PASS | Six synthetic clips prepared by local FFmpeg; zero worker calls and zero production renders. |
 | Local package and integration checks | PASS | Commands and counts below. |
 | Secret scan | PASS | Staged 105 paths scanned for private keys, access tokens, worker bearer literals, and OAuth refresh values; no credential patterns matched. |
-| Remote EDITROOM commit verified | PENDING | Implementation is not yet committed/pushed. |
-| Cloud configuration saved and published | PENDING | Runtime bindings exist; restricted egress and start/install instructions still need saved draft and owner publication. |
+| Remote EDITROOM commit verified | PASS | `fac3e20b70beb5516e5747fb8293788d18d77de9` was pushed to `main`; remote SHA matched and all three skill entry points plus integration files were read at that ref. |
+| Cloud configuration saved and published | PENDING | Restricted egress and setup/start instructions are saved in draft revision 2. Owner publication is still required. |
 | Fresh Cloud task started and verified | PENDING | Requires publication and a new task. |
 | Worker authenticated | PASS | Sanitized evidence in `docs/evidence/cloud-readiness.json`. |
 | Google read operations | PASS | Registry tabs/headers, 720 CCE/CSE joins, 720 audio and 24 video metadata reads, selected linked Docs, four live account IDs, and output folder read. |
@@ -39,6 +39,6 @@ git diff --cached --check -> PASS (CRLF package files and whitespace-preserved f
 ## Owner actions still needed
 
 1. Attach `A3_EDIT_ROOM_FFMPEG_CLOUD_TOKEN_HANDOFF_2026-12-27.md` if its worker image/font evidence is needed for the next authorized render phase. The required evidence fields are listed in `docs/A3_SKILLS_CLOUD_SETUP.md`.
-2. Publish the saved restricted EDITROOM Cloud configuration and start a fresh task after this repository change is pushed.
+2. Publish the saved restricted EDITROOM Cloud configuration and start a fresh task. The current running instance remains on the previous published revision until then.
 
 No production pilot is authorized by this checkpoint.

@@ -1,0 +1,20 @@
+{
+  "status": "PENDING_OWNER_PUBLICATION",
+  "reason": "Cloud setup/start instructions and restricted egress are saved in draft revision 2; no publication control is exposed to this task.",
+  "current_running_instance": {
+    "observed_spec_revision": "21",
+    "published_network_policy": "unrestricted",
+    "connectivity": "connected",
+    "runtime_variables_ready": true
+  },
+  "required_owner_action": "Publish the EDITROOM Cloud configuration, then start a fresh task from that published environment.",
+  "checks_required_in_fresh_task": [
+    "EDITROOM repository checkout and intended remote commit",
+    "three installed skills",
+    "Python, FFmpeg and FFprobe",
+    "worker URL and authenticated status",
+    "Google read-only readiness",
+    "synthetic tests"
+  ],
+  "current_task_is_not_fresh_task_evidence": true
+}

@@ -9,6 +9,7 @@ The approved three-skill packages were installed directly into `skacademymedia/E
 - Repository: `skacademymedia/EDITROOM`
 - Target branch at start: `main`
 - Starting commit and remote `main`: `28f12b856e7b962cd4d01f44a76a2d29d7db2c2b`
+- Implementation commit `fac3e20b70beb5516e5747fb8293788d18d77de9` was pushed to `main`; the remote SHA matched and all three skill entry points and integration files were verified at that remote ref.
 - Installed skill directories: `.agents/skills/a3-editorial-intelligence/`, `.agents/skills/a3-ffmpeg-execution/`, `.agents/skills/a3-content-registry-delivery/`
 - Package archive hashes, file inventories, manifest results, and font hashes: `docs/PACKAGE_PROVENANCE.json`
 - Complete delivery package manifest: 30 entries verified; all matched size and SHA-256.
@@ -19,7 +20,7 @@ The approved three-skill packages were installed directly into `skacademymedia/E
 
 Repository adapters load the existing authorized-user OAuth bindings in memory, route Sheets and Drive calls to their configured credentials, read linked Docs through Drive export under the existing Drive read grant, and build Skill 03 inputs only from successful Skill 02 receipts plus explicit completion evidence.
 
-The adapters do not invent identifiers, timestamps, account IDs, or approval references. The sanitized example registry configuration is in `config/registries.example.json`. Live tab names, header names, source joins, source file metadata, and output-folder read access are recorded in `docs/evidence/cloud-readiness.json`.
+The adapters do not invent identifiers, timestamps, account IDs, or approval references. The sanitized example registry configuration is in `config/registries.example.json`. Live tab names, header names, 720 CCE/CSE content joins, 720 source audio metadata records, 24 source-video metadata records, sample linked audio/SEO Doc reads, four live Account Registry identities, and output-folder read access are recorded in `docs/evidence/cloud-readiness.json`.
 
 ## Verification
 
@@ -28,11 +29,14 @@ Evidence and exact commands are recorded in `docs/evidence/` and `docs/COMBINED_
 - Skill 01 V5.3 reference validation: PASS.
 - Skill 03 schema validation, synthetic qualification, and 59 unit tests: PASS.
 - Worker `/health`: HTTP 200; anonymous `/v1/status`: HTTP 401; authenticated `/v1/status`: HTTP 200; service identity: PASS.
-- Google registry headers and metadata, source relationships, selected linked Docs, source file metadata, and output folder read: PASS.
+- Skill 02 worker compatibility: PASS for manifest validation, bounded asset upload, idempotent job submission, job status, and digest-verified artifact download.
+- Google registry headers and metadata, 720 CCE/CSE joins, 720 audio metadata records, 24 video metadata records, selected linked Docs, four Account Registry IDs, and output folder read: PASS. No scopes were requested from the existing refresh tokens; effective read access was established by actual read-only API calls. The token endpoint did not return a granted-scope list.
 - Repository adapter integration tests: 5 tests PASS.
 - Python compilation and dependency checks: see checkpoint.
-- Worker deployed-image and actual libass font-selection evidence: PENDING. No render was submitted.
-- Remote EDITROOM commit, Cloud publication, and fresh-task restoration: PENDING until commit/push, owner publication, and fresh-task check are complete.
+- Worker deployed-image and actual libass font-selection evidence: PENDING. Worker status does not advertise image or font selection details, and the handoff file is absent. No render was submitted.
+- Remote EDITROOM implementation commit: PASS. The final evidence/report commit is checked separately after push.
+- Cloud configuration: setup/start scripts and restricted egress are saved as draft revision 2; publication requires the environment owner. The currently running instance has not been updated to this draft.
+- Fresh-task restoration: PENDING owner publication and a new task.
 
 ## Production counts
 

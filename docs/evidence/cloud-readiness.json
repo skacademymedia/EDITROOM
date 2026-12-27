@@ -140,7 +140,7 @@
       "readable": true
     },
     "SOURCE_DISCOVERY": {
-      "audio_doc_bytes": 428,
+      "audio_doc_bytes": 437,
       "audio_doc_readable": true,
       "complete_content_offer_type_joins": 720,
       "google_drive_audio_ids": 720,
@@ -151,7 +151,7 @@
       "populated_audio_links": 720,
       "populated_source_video_links": 24,
       "script_rows": 720,
-      "seo_doc_bytes": 68,
+      "seo_doc_bytes": 70,
       "seo_doc_readable": true,
       "source_audio_metadata_failed": 0,
       "source_audio_metadata_readable": 720,
@@ -169,10 +169,24 @@
   "worker": {
     "anonymous_status_http": 401,
     "authenticated_status_http": 200,
-    "capability_groups": [],
+    "capability_names": [
+      "asynchronous_render_execution",
+      "bounded_asset_upload",
+      "bounded_digest_verified_asset_ingest",
+      "health",
+      "idempotent_job_submission",
+      "job_status",
+      "render_request_validation",
+      "safe_failed_stage_retry",
+      "status",
+      "verified_artifact_download"
+    ],
     "configured_origin_exact": true,
+    "font_selection_evidence_present": false,
     "public_health_http": 200,
-    "service_identity_match": true
+    "service_identity_match": true,
+    "skill02_capabilities_compatible": true,
+    "worker_image_evidence_present": false
   },
   "worker_status": "PASS"
 }

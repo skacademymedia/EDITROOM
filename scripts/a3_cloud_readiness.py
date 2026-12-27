@@ -205,7 +205,9 @@ def worker_checks() -> dict:
     anonymous_status, _ = http_code(ORIGIN + "/v1/status")
     authenticated_status = None
     identity_ok = False
-    capability_keys = []
+    capability_names = []
+    image_evidence = False
+    font_evidence = False
     if exact_url and token:
         try:
             client = WorkerClient.from_env()
@@ -213,15 +215,23 @@ def worker_checks() -> dict:
             authenticated_status = 200
             candidate_values = [status.get(k) for k in ("service", "service_id", "service_identity", "name")]
             identity_ok = "a3-cce-edit-room" in candidate_values
-            capabilities = status.get("capabilities", {})
-            capability_keys = sorted(capabilities) if isinstance(capabilities, dict) else []
+            capabilities = status.get("capabilities", [])
+            capability_names = sorted(item for item in capabilities if isinstance(item, str)) if isinstance(capabilities, list) else []
+            image_evidence = any("image" in key.lower() for key in status if isinstance(key, str))
+            font_evidence = any("font" in key.lower() for key in status if isinstance(key, str))
         except WorkerHTTPError as exc:
             authenticated_status = exc.status
         except (WorkerError, ValueError):
             authenticated_status = None
     return {"configured_origin_exact": exact_url, "public_health_http": public_health,
             "anonymous_status_http": anonymous_status, "authenticated_status_http": authenticated_status,
-            "service_identity_match": identity_ok, "capability_groups": capability_keys}
+            "service_identity_match": identity_ok, "capability_names": capability_names,
+            "skill02_capabilities_compatible": {
+                "render_request_validation", "bounded_asset_upload", "idempotent_job_submission",
+                "job_status", "verified_artifact_download"
+            }.issubset(set(capability_names)),
+            "worker_image_evidence_present": image_evidence,
+            "font_selection_evidence_present": font_evidence}
 
 
 def google_checks() -> dict:
@@ -270,7 +280,8 @@ def main() -> int:
     worker_ok = (worker.get("configured_origin_exact") and worker.get("public_health_http") == 200
                  and worker.get("anonymous_status_http") == 401
                  and worker.get("authenticated_status_http") == 200
-                 and worker.get("service_identity_match"))
+                 and worker.get("service_identity_match")
+                 and worker.get("skill02_capabilities_compatible"))
     google = output["google"]
     google_ok = (all(isinstance(google.get(k), dict) and google[k].get("header_count", 0) > 0
                      for k in ("CCE", "CSE", "CONTENT_REGISTRY", "ACCOUNT_REGISTRY"))
