@@ -35,8 +35,8 @@ Evidence and exact commands are recorded in `docs/evidence/` and `docs/COMBINED_
 - Python compilation and dependency checks: see checkpoint.
 - Worker deployed-image and actual libass font-selection evidence: PENDING. Worker status does not advertise image or font selection details, and the handoff file is absent. No render was submitted.
 - Remote EDITROOM implementation and evidence commits: PASS. The implementation commit was verified before the evidence update; the final remote `main` SHA was verified again after the evidence commit.
-- Cloud configuration: setup/start scripts and restricted egress are saved as draft revision 2; publication requires the environment owner. The currently running instance has not been updated to this draft.
-- Fresh-task restoration: PENDING owner publication and a new task.
+- Cloud config version `cecfgver_6b31136cc1e4819f9866517711a0e098` is published and applied at spec 24. The published policy is unrestricted; restricted egress is saved in a new draft revision 2 and needs publication.
+- The current spec 24 runtime passed all saved startup and read-only checks. A distinct fresh task remains unverified.
 
 ## Production counts
 
@@ -49,4 +49,4 @@ SCHEDULE_ACTIVATION_STATUS = NOT_ACTIVATED
 
 ## Acceptance snapshot
 
-The machine-readable and full PASS/FAIL/PENDING matrix is in `docs/COMBINED_PHASE_01_CHECKPOINT.md`. This report does not claim the mission complete while remote publication, Cloud publication, and fresh-task verification remain pending.
+The machine-readable and full PASS/FAIL/PENDING matrix is in `docs/COMBINED_PHASE_01_CHECKPOINT.md`. The repository implementation is published. The phase remains pending until restricted networking is published and a separate fresh task is verified.

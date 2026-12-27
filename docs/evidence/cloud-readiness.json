@@ -140,7 +140,7 @@
       "readable": true
     },
     "SOURCE_DISCOVERY": {
-      "audio_doc_bytes": 437,
+      "audio_doc_bytes": 415,
       "audio_doc_readable": true,
       "complete_content_offer_type_joins": 720,
       "google_drive_audio_ids": 720,
@@ -151,7 +151,7 @@
       "populated_audio_links": 720,
       "populated_source_video_links": 24,
       "script_rows": 720,
-      "seo_doc_bytes": 70,
+      "seo_doc_bytes": 68,
       "seo_doc_readable": true,
       "source_audio_metadata_failed": 0,
       "source_audio_metadata_readable": 720,

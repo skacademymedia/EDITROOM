@@ -1,13 +1,24 @@
 {
-  "status": "PENDING_OWNER_PUBLICATION",
-  "reason": "Cloud setup/start instructions and restricted egress are saved in draft revision 2; no publication control is exposed to this task.",
+  "status": "CURRENT_RUNTIME_PASS_FRESH_TASK_PENDING",
+  "reason": "Published spec 24 is applied and the current runtime passed the saved startup checks. A separate fresh task has not been observed, and published networking is unrestricted.",
   "current_running_instance": {
-    "observed_spec_revision": "21",
+    "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
+    "observed_spec_revision": "24",
+    "source_config_version_id": "cecfgver_6b31136cc1e4819f9866517711a0e098",
     "published_network_policy": "unrestricted",
     "connectivity": "connected",
-    "runtime_variables_ready": true
+    "runtime_variables_ready": true,
+    "repository": "skacademymedia/EDITROOM",
+    "branch": "main",
+    "commit": "0113b8a8bb89f0eefe4940e7a500cfa9d111b530",
+    "remote_commit_matches": true,
+    "startup_checks": "PASS",
+    "worker_auth": "PASS",
+    "google_read": "PASS",
+    "synthetic_integration": "PASS"
   },
-  "required_owner_action": "Publish the EDITROOM Cloud configuration, then start a fresh task from that published environment.",
+  "restricted_network_draft_revision": 2,
+  "required_owner_action": "Publish the current restricted network draft, then start a separate fresh task from that published environment.",
   "checks_required_in_fresh_task": [
     "EDITROOM repository checkout and intended remote commit",
     "three installed skills",
