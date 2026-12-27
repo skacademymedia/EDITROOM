@@ -1,0 +1,178 @@
+{
+  "google": {
+    "ACCOUNT_REGISTRY": {
+      "expected_tab": "Sheet1",
+      "header_count": 21,
+      "header_names": [
+        "PE_ACCOUNT_ID",
+        "Production ID",
+        "ACCOUNT_ID",
+        "ACCOUNT_NAME",
+        "ACCOUNT_REF",
+        "PLATFORM",
+        "API_STATUS",
+        "DAILY_LIMIT",
+        "USED_TODAY",
+        "REMAINING_TODAY",
+        "TARGET_LIMIT",
+        "POST_PER_SET",
+        "SET_ID",
+        "SET_STATUS",
+        "STATUS",
+        "LAST_POSTED_AT",
+        "LOCK_OWNER",
+        "LOCK_SET_ID",
+        "LOCKED_AT",
+        "REMAINING_LIMIT",
+        "PLATFROM"
+      ],
+      "selected_tab": "Sheet1",
+      "sheet_id": 0,
+      "spreadsheet_title_present": true,
+      "tabs": [
+        "Sheet1"
+      ]
+    },
+    "CCE": {
+      "expected_tab": "CCE_MEDIA_REGISTRY",
+      "header_count": 39,
+      "header_names": [
+        "CONTENT_ID",
+        "OFFER_ID",
+        "CONTENT_TYPE",
+        "STYLE_ID",
+        "S1_S1_PROMPT",
+        "S1_S2_PROMPT",
+        "S2_S1_PROMPT",
+        "S2_S2_PROMPT",
+        "S3_S1_PROMPT",
+        "S3_S2_PROMPT",
+        "S4_S1_PROMPT",
+        "S1_S1_IMG",
+        "S1_S2_IMG",
+        "S2_S1_IMG",
+        "S2_S2_IMG",
+        "S3_S1_IMG",
+        "S3_S2_IMG",
+        "S4_S1_IMG",
+        "S4_S2_IMG",
+        "S1_S1_VID_PROMPT",
+        "S1_S2_VID_PROMPT",
+        "S2_S1_VID_PROMPT",
+        "S2_S2_VID_PROMPT",
+        "S3_S1_VID_PROMPT",
+        "S3_S2_VID_PROMPT",
+        "S4_S1_VID_PROMPT",
+        "S4_S2_VID_PROMPT",
+        "S1_S1_VID",
+        "S1_S2_VID",
+        "S2_S1_VID",
+        "S2_S2_VID",
+        "S3_S1_VID",
+        "S3_S2_VID",
+        "S4_S1_VID",
+        "S4_S2_VID",
+        "AUDIO_LINK",
+        "STATUS",
+        "LOCKED_BY",
+        "LOCKED_AT"
+      ],
+      "selected_tab": "CCE_MEDIA_REGISTRY",
+      "sheet_id": 1130017639,
+      "spreadsheet_title_present": true,
+      "tabs": [
+        "CCE_MEDIA_REGISTRY"
+      ]
+    },
+    "CONTENT_REGISTRY": {
+      "expected_tab": "Sheet1",
+      "header_count": 15,
+      "header_names": [
+        "CONTENT_ID",
+        "PE_ACCOUNT_ID",
+        "OFFER_ID",
+        "STYLE_ID",
+        "CONTENT_DATE",
+        "POSTING_TIME",
+        "CONTENT_NAME",
+        "MEDIA_LINK",
+        "CAPTION",
+        "CTA",
+        "HASHTAGS",
+        "MUSIC",
+        "STATUS",
+        "COMPLETED_AT",
+        "COMPLETION_EVIDENCE"
+      ],
+      "selected_tab": "Sheet1",
+      "sheet_id": 0,
+      "spreadsheet_title_present": true,
+      "tabs": [
+        "Sheet1"
+      ]
+    },
+    "CSE": {
+      "expected_tab": "Sheet1",
+      "header_count": 11,
+      "header_names": [
+        "CONTENT_ID",
+        "OFFER_ID",
+        "CONTENT_TYPE",
+        "SELECTED_IDEA",
+        "CONTENT_SCRIPT",
+        "AUDIO_DOC",
+        "SEO_DOC",
+        "STATUS",
+        "AUDIO_LINK",
+        "VALIDATION_CORRECTIONS",
+        "RETRY_COUNT"
+      ],
+      "selected_tab": "Sheet1",
+      "sheet_id": 0,
+      "spreadsheet_title_present": true,
+      "tabs": [
+        "Sheet1"
+      ]
+    },
+    "OUTPUT_FOLDER": {
+      "can_add_children": true,
+      "is_folder": true,
+      "readable": true
+    },
+    "SOURCE_DISCOVERY": {
+      "audio_doc_bytes": 428,
+      "audio_doc_readable": true,
+      "complete_content_offer_type_joins": 720,
+      "google_drive_audio_ids": 720,
+      "google_drive_video_ids": 24,
+      "live_account_registry_ids": 4,
+      "media_rows": 2880,
+      "populated_audio_link_rows": 2880,
+      "populated_audio_links": 720,
+      "populated_source_video_links": 24,
+      "script_rows": 720,
+      "seo_doc_bytes": 68,
+      "seo_doc_readable": true,
+      "source_audio_metadata_failed": 0,
+      "source_audio_metadata_readable": 720,
+      "source_video_metadata_failed": 0,
+      "source_video_metadata_readable": 24
+    }
+  },
+  "google_scope_check": {
+    "effective_read_permissions": "established only by successful read-only API calls",
+    "granted_scopes_from_refresh_response": "not returned by OAuth endpoint",
+    "requested_scopes": []
+  },
+  "google_status": "PASS",
+  "production_operations": 0,
+  "worker": {
+    "anonymous_status_http": 401,
+    "authenticated_status_http": 200,
+    "capability_groups": [],
+    "configured_origin_exact": true,
+    "public_health_http": 200,
+    "service_identity_match": true
+  },
+  "worker_status": "PASS"
+}

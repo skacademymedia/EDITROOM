@@ -1,0 +1,488 @@
+{
+  "inventory_schema": "a3-package-provenance/v1",
+  "packages": [
+    {
+      "archive": "A3_EDITORIAL_INTELLIGENCE_SKILL_V1.0.zip",
+      "size_bytes": 36572,
+      "sha256": "70a78c1157189814677c462e73d11ece15b1bf0ba284f60b72df57f790b5929d",
+      "zip_crc_test": "PASS",
+      "unsafe_path_or_symlink_count": 0,
+      "complete_package_manifest": "ABSENT",
+      "files": [
+        {
+          "path": "a3-editorial-intelligence/assets/editorial-decision-template.json",
+          "size_bytes": 676,
+          "sha256": "f3b9a28b980e92d146e60b7841522070dc208fb1d5a630ac032828380f4e8a7e"
+        },
+        {
+          "path": "a3-editorial-intelligence/assets/editorial-decision.schema.json",
+          "size_bytes": 14860,
+          "sha256": "948c10ae0e8de181faac44eeea83f2bba04db6e04e875704a2a0473e9e031893"
+        },
+        {
+          "path": "a3-editorial-intelligence/evaluation/editorial-acceptance-checklist.md",
+          "size_bytes": 1241,
+          "sha256": "46d45ca09249fbf91a41b60487ed3249dc5ca5406980e98a2d4a6406b488af3b"
+        },
+        {
+          "path": "a3-editorial-intelligence/evaluation/v5.3-reference-decision.json",
+          "size_bytes": 28682,
+          "sha256": "1efcca704eb6a827237ea37c963f40cfbde8391a2a060c416dd12a68421cb892"
+        },
+        {
+          "path": "a3-editorial-intelligence/evaluation/validation-results.json",
+          "size_bytes": 2014,
+          "sha256": "08f9d092231857d993bc97c56a70c85315b4acbe335080efc3941f67859b6837"
+        },
+        {
+          "path": "a3-editorial-intelligence/examples/positive-editorial-decisions.md",
+          "size_bytes": 1309,
+          "sha256": "af6bb56c92eb6399c64733b7aa30f90a691ebbc06b14e7e510212b3564255ea1"
+        },
+        {
+          "path": "a3-editorial-intelligence/examples/rejected-editorial-decisions.md",
+          "size_bytes": 1420,
+          "sha256": "f088291f90b43fa28ae3d475df7f62ed51f718e5f3b9a5e98d65d30225ed1ba2"
+        },
+        {
+          "path": "a3-editorial-intelligence/examples/v5.3-accepted-reference.md",
+          "size_bytes": 1056,
+          "sha256": "c374bef6c58fd6bf3ef8f33f4eb81bf789f8c1c9be0b099b0210e8434fb39d1d"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/audio-synchronized-cutting.md",
+          "size_bytes": 1311,
+          "sha256": "ba54fbfb574f161f34f05fd78a58695c758e873bc661289812ec3e65cfe4e0c6"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/camera-motion-intelligence.md",
+          "size_bytes": 1650,
+          "sha256": "bb603df3ef449aa884f1a42b25b11168b9155946f8a5d7323c9c64b8156ed7f3"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/caption-language-and-punctuation.md",
+          "size_bytes": 1071,
+          "sha256": "9d9d4849fb921e4d6bbbf7e19d74559f2c57cf78871cf99a68b0bf697887a041"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/editorial-decision-contract.md",
+          "size_bytes": 1791,
+          "sha256": "8ee8d01d656c705979498245fff92a5ed3149cda1e35a3da9f8a62f39403e0f4"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/editorial-history-and-reconciliation.md",
+          "size_bytes": 3037,
+          "sha256": "b319cd8ee0163bbd809c4c215de99d533f36ecb127e9df37b0baddea1b63ab79"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/editorial-review.md",
+          "size_bytes": 1352,
+          "sha256": "60a7173dfd8c71abf6ffea6f85c90484d5c6019078465ceb3a9b35378f879556"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/editorial-standard-v5.3.md",
+          "size_bytes": 2149,
+          "sha256": "f71dede59a4d896a00b95fe712b597e45afe54c5a3355297460f1a558da3f08b"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/hook-and-cta-intelligence.md",
+          "size_bytes": 1138,
+          "sha256": "24b16a4707eb1613ad65df2fa3ae9e7146224ac3850db550417458be2d62d4c8"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/knowledge-coverage-matrix.md",
+          "size_bytes": 1408,
+          "sha256": "1f57c4d37307f6bd667a4f0aaa9bdd6c3a477ef756f64b533d96a6928f41a2af"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/narration-intelligence.md",
+          "size_bytes": 1420,
+          "sha256": "82834108acd72c6fc37e64195884f3031c3e3f35cfc19083144eff37fb1ae40e"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/semantic-visual-mapping.md",
+          "size_bytes": 1223,
+          "sha256": "22a3db288ba305e05137ef28339e7e0df8c6401f07f776b79ca5bf34262584f1"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/source-evidence-manifest.json",
+          "size_bytes": 27171,
+          "sha256": "f73c3bc480eac07a7825a1f2ddbfdc17a25397559a85ba3935336fdd1a76901c"
+        },
+        {
+          "path": "a3-editorial-intelligence/references/typography-intelligence.md",
+          "size_bytes": 2109,
+          "sha256": "dd9ce5d669bf55ef067500482aaa701c87a00f92c06380fc808283f6fd3ec67b"
+        },
+        {
+          "path": "a3-editorial-intelligence/scripts/requirements.txt",
+          "size_bytes": 20,
+          "sha256": "4046ca1e3a64f4ea791fb4fb3d8566242086ff1c8e2431e2c349e1052ffc6ba0"
+        },
+        {
+          "path": "a3-editorial-intelligence/scripts/validate_decision.py",
+          "size_bytes": 5899,
+          "sha256": "513dc21f0cba574082eae4e4dbc7754e058513a7cc2ac9b7149ddb9f6c9fd81e"
+        },
+        {
+          "path": "a3-editorial-intelligence/SKILL.md",
+          "size_bytes": 4204,
+          "sha256": "9dd257ef0e8fe491a870bfa40c035822af5c07e9c6e60e40057c01921b0f5958"
+        },
+        {
+          "path": "A3_EDITORIAL_INTELLIGENCE_SKILL_V1.0_ENGINEERING_AND_VALIDATION_REPORT.md",
+          "size_bytes": 6910,
+          "sha256": "8ac8332eb04423da74826be9c57f1f5d04cc6bef0d5d4b8201faa58552b6c486"
+        }
+      ],
+      "embedded_source_report_preserved": "docs/source_package_reports/A3_EDITORIAL_INTELLIGENCE_SKILL_V1.0_ENGINEERING_AND_VALIDATION_REPORT.md"
+    },
+    {
+      "archive": "A3_FFMPEG_EXECUTION_SKILL_V1.0.zip",
+      "size_bytes": 239428,
+      "sha256": "c7b8a553c30dd0ec4d223c312759e3db28713002baac4847767d0eb2e7741194",
+      "zip_crc_test": "PASS",
+      "unsafe_path_or_symlink_count": 0,
+      "complete_package_manifest": "ABSENT",
+      "files": [
+        {
+          "path": "a3-ffmpeg-execution/agents/openai.yaml",
+          "size_bytes": 287,
+          "sha256": "80ef4e1a2b2a3433895972a5e4fe1c730857f80db305abc2414f4f434a1881d3"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/caption-style-v1.ass",
+          "size_bytes": 597,
+          "sha256": "c3235cc9860fe934156582dea3045d08f9aec8b2390f6ca7f2438dc94a576a98"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/editorial-decision.schema.json",
+          "size_bytes": 14860,
+          "sha256": "948c10ae0e8de181faac44eeea83f2bba04db6e04e875704a2a0473e9e031893"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/execution-profile-v1.json",
+          "size_bytes": 54,
+          "sha256": "53eb708f2f679216705002ef008d799fb5689ce5b9b853fad49eb3120183df39"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/font-manifest.json",
+          "size_bytes": 607,
+          "sha256": "5a1a26adbe20a3ad95c3644c4e9f5f807fc8f65170167be1db782443c22fe0da"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/fonts/DancingScript-OFL.txt",
+          "size_bytes": 4443,
+          "sha256": "6f090277c00af96651ce6dbcc38ff1591047a3bffef486e80b6a32e8276a8201"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/fonts/DancingScript-SemiBold.ttf",
+          "size_bytes": 83204,
+          "sha256": "e85f823202b3b56049eb42a81ef7609c19e2a656d4867db826452148b3e2b21c"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/fonts/Poppins-Bold.ttf",
+          "size_bytes": 155996,
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/fonts/Poppins-OFL.txt",
+          "size_bytes": 4385,
+          "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+        },
+        {
+          "path": "a3-ffmpeg-execution/assets/fonts/Poppins-SemiBold.ttf",
+          "size_bytes": 157312,
+          "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286"
+        },
+        {
+          "path": "a3-ffmpeg-execution/examples/sources.template.json",
+          "size_bytes": 551,
+          "sha256": "447399dbcbf5026b11027e7acd6929cf4cd6b22a899476fcc6ce022a9e35b677"
+        },
+        {
+          "path": "a3-ffmpeg-execution/examples/v5.3-reference-decision.json",
+          "size_bytes": 26845,
+          "sha256": "e04c0d2079124f944a8d435302bb87aed1a98001469a68c0f398bbaab444d291"
+        },
+        {
+          "path": "a3-ffmpeg-execution/references/EDITORIAL_DECISION_INTEGRATION.md",
+          "size_bytes": 2147,
+          "sha256": "ee73da01b76984ea0ff96a48d84083e89d17cb7564490834c5c93d4329f46dbd"
+        },
+        {
+          "path": "a3-ffmpeg-execution/references/EXECUTION_AND_RECOVERY.md",
+          "size_bytes": 2396,
+          "sha256": "1c1ce392de4342e3f0446afc20bf00656e7f11edb90f693a03808639c8267844"
+        },
+        {
+          "path": "a3-ffmpeg-execution/references/FFMPEG_WORKER_API_CONTRACT.md",
+          "size_bytes": 2115,
+          "sha256": "fa38296a3276209810d2ba80635fa88cbdb30fb02d2923330079ac0c7161ef7c"
+        },
+        {
+          "path": "a3-ffmpeg-execution/references/V5_3_TECHNICAL_STANDARD.md",
+          "size_bytes": 2521,
+          "sha256": "bb48256308855a08d5bc8eb76e365514430e036a696979149b7091cdd1872e9c"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/audio_timeline.py",
+          "size_bytes": 4712,
+          "sha256": "4141ff76ccc052e7b3d8c5cf12f2787480ca44d16c2ea075d8af127a52451016"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/camera_motion.py",
+          "size_bytes": 5866,
+          "sha256": "b5a08ae3f6a2233b24f8c6380c6de995ce338bfa8d6194a853ac35d80afe39ae"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/caption_renderer.py",
+          "size_bytes": 10216,
+          "sha256": "b7b89268870a974ef7e8497dbd4bfe6ad1b37b83064060228e79ce94312f3b21"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/cleanup_prepared.py",
+          "size_bytes": 2183,
+          "sha256": "91c792a202130cfdf53628215cad928458549dc73589991167e4659f2434e0ca"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/editorial_validation.py",
+          "size_bytes": 5899,
+          "sha256": "513dc21f0cba574082eae4e4dbc7754e058513a7cc2ac9b7149ddb9f6c9fd81e"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/execute_render.py",
+          "size_bytes": 12609,
+          "sha256": "025d632a98c79b348f6fb472e59386aeed2c7b724a5b6b058c9e54445b5d5616"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/execution_state.py",
+          "size_bytes": 2838,
+          "sha256": "4e0e5faf4d7209d613e03334da647373fadbfe50481d7a0435d86e568a15b588"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/ffmpeg_compiler.py",
+          "size_bytes": 1745,
+          "sha256": "023a21f2656e36213aee02799640d9835e2c47d4676be9b2101422710a5801d5"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/font_attestation.py",
+          "size_bytes": 1042,
+          "sha256": "bc33940d2504dd8584b7c0457c1834f06864f15942ec0c7aae968d0bcba9c910"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/media_preparation.py",
+          "size_bytes": 7125,
+          "sha256": "4387198d85d82253f2ea7658393bf46c595bc7997f18362c64cf63cc5d4f1e17"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/output_validator.py",
+          "size_bytes": 5971,
+          "sha256": "3bb24797927297ef60d5b13a2f36abf3c502bdcea11b2a5af6ecca3a882f376e"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/requirements.txt",
+          "size_bytes": 35,
+          "sha256": "d280f57104979e61a28b4e2bd1f06890ef4bd7273e1bac422d163482917e8caf"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/sequence_builder.py",
+          "size_bytes": 1753,
+          "sha256": "4226ec3990d079615b47f147de9e7f5a17eba27cba76b2391ef519ffd7b9f2d1"
+        },
+        {
+          "path": "a3-ffmpeg-execution/scripts/worker_client.py",
+          "size_bytes": 12045,
+          "sha256": "b6514446e7965c0047b1db4ce122bda67653728d0d91bfb166388ca47c5d2d8f"
+        },
+        {
+          "path": "a3-ffmpeg-execution/SKILL.md",
+          "size_bytes": 2111,
+          "sha256": "de54b506ec11afd4a10ccc0178b85a1f33a791430ba45998aacfede7424531d7"
+        }
+      ],
+      "font_manifest": "PRESENT_AND_VERIFIED",
+      "font_entries": {
+        "Poppins SemiBold": {
+          "sha256_matches": true,
+          "license_file": "fonts/Poppins-OFL.txt"
+        },
+        "Poppins Bold": {
+          "sha256_matches": true,
+          "license_file": "fonts/Poppins-OFL.txt"
+        },
+        "Dancing Script SemiBold": {
+          "sha256_matches": true,
+          "license_file": "fonts/DancingScript-OFL.txt"
+        }
+      }
+    },
+    {
+      "archive": "A3_CONTENT_REGISTRY_DELIVERY_SKILL_V1.0.zip",
+      "size_bytes": 44421,
+      "sha256": "ba160e7410188569d9a8268ba19c0f5e6d8b80a6291a86c98817fca23ab89714",
+      "zip_crc_test": "PASS",
+      "unsafe_path_or_symlink_count": 0,
+      "complete_package_manifest": "PRESENT_AND_VERIFIED",
+      "files": [
+        {
+          "path": "a3-content-registry-delivery/agents/openai.yaml",
+          "size_bytes": 276,
+          "sha256": "643c59aaa80b02bf1fed62da85288d95a36889f7f6b4a51b38c0ae5a21dcbad2"
+        },
+        {
+          "path": "a3-content-registry-delivery/assets/authorization.example.json",
+          "size_bytes": 370,
+          "sha256": "fbbee498f0a9c0a970ff932f9c0a141924ed3a9912012d8efb14f7e2ced924e6"
+        },
+        {
+          "path": "a3-content-registry-delivery/assets/delivery-config.example.json",
+          "size_bytes": 954,
+          "sha256": "a5ef483c9a78748d8272379c6ad4c41bc209eaf5dcc3d60bab4184b93be8e72e"
+        },
+        {
+          "path": "a3-content-registry-delivery/assets/delivery-receipt.schema.json",
+          "size_bytes": 1115,
+          "sha256": "a27a6efca83294ecc6e29bf141fec4328f14630ae552cfef09840b0638142ff3"
+        },
+        {
+          "path": "a3-content-registry-delivery/examples/batch.example.json",
+          "size_bytes": 175,
+          "sha256": "a3683d9420595d7b72b752df3099d5d635d8af3926bfad4657b1aaf01d62d08c"
+        },
+        {
+          "path": "a3-content-registry-delivery/examples/synthetic-content-set.json",
+          "size_bytes": 1426,
+          "sha256": "d689621c6c287cd835c198597fc2107ca18d9dd9bfc69439a8d5c803712180be"
+        },
+        {
+          "path": "a3-content-registry-delivery/references/cloud-installation.md",
+          "size_bytes": 1736,
+          "sha256": "c22c17ba6f02409205ecdc3c3ef8aa9064e6ab6c5244c46645a5deef9a02eeaf"
+        },
+        {
+          "path": "a3-content-registry-delivery/references/drive-and-recovery.md",
+          "size_bytes": 2416,
+          "sha256": "bb05a9a7a3200abe2f5c40c1f1337ee1ed777cac69a25626f04a179871be6722"
+        },
+        {
+          "path": "a3-content-registry-delivery/references/registry-contract.md",
+          "size_bytes": 1862,
+          "sha256": "336702fabf62d3c54d62650a1d536daa87f09ae226e56b9781bb98a795236a9b"
+        },
+        {
+          "path": "a3-content-registry-delivery/references/scheduling-rules.md",
+          "size_bytes": 1100,
+          "sha256": "f689d69d2bc662ac1de701f36c1f8a2cb5655f420e0e15dfa35172351b5a988e"
+        },
+        {
+          "path": "a3-content-registry-delivery/references/skill-02-integration.md",
+          "size_bytes": 1110,
+          "sha256": "de362c76a481c922c1e5ca53767cbec606b7a4db335116e5f63175bf06600e87"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/deliver.py",
+          "size_bytes": 14046,
+          "sha256": "6ac74a1cd89a1f97b1a7b428592bb4cbde55c2dfd2c85865d8f2f4b054cc6377"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/deliver_batch.py",
+          "size_bytes": 4249,
+          "sha256": "ae240418269ed38b2c7b3b9bf5582a4603e9245d612ef152248365ec3f564b0b"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/delivery_receipt.py",
+          "size_bytes": 2416,
+          "sha256": "9846d7b9e92384b3d4a7999f33944c52c6ee82baf2f7daa0262545f4448ad957"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/drive_delivery.py",
+          "size_bytes": 3763,
+          "sha256": "2838b49481ca89212f7a2e39759c5874379514d8fbbca2e1d67490365cad0397"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/google_adapter.py",
+          "size_bytes": 18246,
+          "sha256": "d0caa78767b0fd7add101afc324a6e2fd6a10a429f52bd60799c135c18e45df0"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/input_identity.py",
+          "size_bytes": 5131,
+          "sha256": "e245d267633c09f73fc7162b1ca824a1725b6b57554c221707d6ec76cecc39ee"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/registry_records.py",
+          "size_bytes": 3706,
+          "sha256": "8f7bbafc393dc40549780514c29ffc5419af41bcafcf1d40769914a72036261a"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/requirements.txt",
+          "size_bytes": 53,
+          "sha256": "077dcd8772656d7ce110aa5b4175c52458fec19ed2b24f039dc73af7a81f7315"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/scheduling.py",
+          "size_bytes": 4128,
+          "sha256": "4fae94281cc7ac5267cd1e944dff0bb2dd9df55b2258d666be7352b2cba5ff14"
+        },
+        {
+          "path": "a3-content-registry-delivery/scripts/seo_metadata.py",
+          "size_bytes": 2300,
+          "sha256": "6333c4199f3e086e0759b5e5a0dbea7569b5a147422e2734d1dd56586cfc8938"
+        },
+        {
+          "path": "a3-content-registry-delivery/SKILL.md",
+          "size_bytes": 1956,
+          "sha256": "691db7a1791a6d795c5f079571b659d1224c671bd4937f54c0ee91e2965e84ed"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/qualify_synthetic.py",
+          "size_bytes": 3308,
+          "sha256": "5f24ffde3842bec1a7d48e90d94949b2008a8213f09c03d3e297f793cc677f9f"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/requirements.txt",
+          "size_bytes": 20,
+          "sha256": "117bb7857e2106917057761be56b51e26df4b9c0e3ebdbcf48a992e94534c6ac"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/test_adapter.py",
+          "size_bytes": 2976,
+          "sha256": "43a7e372e100e6020240fa81c04ce490b29c8c6ff0977cf77a21903070d1f863"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/test_batch.py",
+          "size_bytes": 2327,
+          "sha256": "3d2dfea1b683f9755a527ad984fe01ef3d7718599d2400d0c3316f4235b49fdb"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/test_delivery.py",
+          "size_bytes": 20547,
+          "sha256": "ac507cc962678bbbcb4b6becf1008a67a870245734bdaafc8dd2a7f0feaba9ca"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/test_gates.py",
+          "size_bytes": 2269,
+          "sha256": "edba3d216aba01119d5b9e795883977e5ca5474b3b15a90199d27bf4a0a853b0"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/test_source_reads.py",
+          "size_bytes": 1839,
+          "sha256": "c0297dd0699f42d1305b77b1094375857b34e63a2fd8390216f6f5d238c29f35"
+        },
+        {
+          "path": "a3-content-registry-delivery/tests/validate_schema.py",
+          "size_bytes": 1233,
+          "sha256": "5a7952f1a89d5c4f3de573d44759a9bd0f59a6327568ad650d262383f2534484"
+        },
+        {
+          "path": "a3-content-registry-delivery/package-manifest.json",
+          "size_bytes": 5307,
+          "sha256": "a213ab23973cb337ebb4e701b0fdb4f22eb2d3557f7f38950ccd7c07f888ebc7"
+        }
+      ],
+      "manifest_entry_count": 30,
+      "manifest_failures": []
+    }
+  ]
+}

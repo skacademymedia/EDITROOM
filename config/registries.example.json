@@ -1,0 +1,22 @@
+{
+  "schema_version": "a3-edit-room-registries/v1",
+  "cce": {
+    "spreadsheet_id": "122Iasn_klk_qn5M3QIzJY1-7imhZN2Pf0V87KYt_UqU",
+    "tab": "CCE_MEDIA_REGISTRY",
+    "sheet_id": 1130017639
+  },
+  "cse": {
+    "spreadsheet_id": "1jyuijvzCjzseY_mlReAPTyJ0oWWCAZYQzq1LBezyeE4",
+    "tab": "Sheet1"
+  },
+  "content_registry": {
+    "spreadsheet_id": "1f4YIMHnlboUDEr35NrwHAE8J8gElnQhHwjq7LZ3tS4k",
+    "tab": "Sheet1"
+  },
+  "account_registry": {
+    "spreadsheet_id": "12aziDVV08bFZ9L_YtP47j8vL8Sl13kSviQbrN1IMczc",
+    "tab": "Sheet1",
+    "account_ids": "read dynamically from PE_ACCOUNT_ID; do not hardcode"
+  },
+  "approved_output_folder_id": "1GKkO6QONxntYihKKRH9YrF_p2jRAkUx9"
+}

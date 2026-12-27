@@ -1,0 +1,38 @@
+# Credentials and local authentication state
+.env
+.env.*
+!.env.example
+*oauth*.json
+*credential*.json
+*token*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.config/gcloud/
+.credentials/
+token_cache*
+
+# Local environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Source media, prepared files, renders and sensitive logs
+media/
+source_media/
+renders/
+prepared/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.log
+*.tmp
+
+# Local state and OS files
+*.state.json
+.DS_Store
