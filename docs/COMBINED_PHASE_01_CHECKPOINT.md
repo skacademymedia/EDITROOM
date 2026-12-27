@@ -11,7 +11,7 @@
 | Lightweight setup | PASS | Python 3.12.14, FFmpeg 7.1.5, FFprobe available; saved install script rerun and `pip check` passed. |
 | Skill 02 local synthetic preparation | PASS | Six synthetic clips prepared by local FFmpeg; zero worker calls and zero production renders. |
 | Local package and integration checks | PASS | Commands and counts below. |
-| Secret scan | PASS | Staged 105 paths scanned for private keys, access tokens, worker bearer literals, and OAuth refresh values; no credential patterns matched. |
+| Secret scan | PASS | 104 staged files scanned for private keys, access tokens, worker bearer literals, and OAuth refresh values; no credential patterns matched. The removed placeholder contained no secret-bearing content. |
 | Remote EDITROOM commit verified | PASS | `fac3e20b70beb5516e5747fb8293788d18d77de9` was pushed to `main`; remote SHA matched and all three skill entry points plus integration files were read at that ref. |
 | Cloud configuration saved and published | PENDING | Restricted egress and setup/start instructions are saved in draft revision 2. Owner publication is still required. |
 | Fresh Cloud task started and verified | PENDING | Requires publication and a new task. |
