@@ -5,10 +5,12 @@
 - Python 3.12 or later
 - FFmpeg and FFprobe on `PATH`
 - Locked Python dependencies in `requirements-a3-skills.lock`
-- Four existing runtime bindings: worker URL/token and Sheets/Drive authorized-user OAuth JSON
+- Existing worker URL/token bindings
 - Existing remote FFmpeg worker at `https://ffmpeg.skartsacademy.com`
 
-The worker token and Google credentials are direct process environment bindings in the current Cloud runtime. Keep raw values in Cloud settings only. The worker client reads the exact environment-bound URL and token; Google adapters parse and refresh existing authorized-user credentials in memory. No credential file is created.
+The worker token is a direct process environment binding; keep its raw value in Cloud settings only. Google reads and any future authorized delivery must use the agent's native connector. The current task has no Google connector tool available, so the JSON handoff can be tested synthetically but live connector operations are blocked. Do not read shared Google OAuth variables.
+
+The prior OAuth exposure is a confirmed security incident. Coordinated owner remediation remains required; changing to connectors does not resolve the incident. See `docs/CONNECTOR_HANDOFF.md`.
 
 ## Fresh install
 
@@ -37,10 +39,9 @@ cd /workspace/EDITROOM
 .venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v
 .venv/bin/python -m compileall -q scripts tests .agents/skills
 .venv/bin/python -m pip check
-.venv/bin/python scripts/a3_cloud_readiness.py
 ```
 
-`a3_cloud_readiness.py` only performs worker status, registry metadata/header, Drive source metadata, selected linked Doc export, and output folder reads. It does not submit render requests, upload, write Google Sheets, or activate scheduling.
+The legacy credential-based readiness script is disabled. Use Cloud status for runtime binding readiness and the authorized native connector for live Google operations. Do not invoke the retired script.
 
 ## Restricted outbound domains
 

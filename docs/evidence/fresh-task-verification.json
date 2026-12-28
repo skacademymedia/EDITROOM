@@ -1,31 +1,28 @@
 {
-  "status": "CURRENT_RUNTIME_SPEC_40_PASS_FRESH_TASK_PENDING",
-  "reason": "Published spec 40 is applied. The current runtime passed startup, unit, synthetic, worker, and Google read-only checks. The latest closure instructions require restricted egress, which is saved in draft revision 2 but not published. A separate fresh task has not been observed.",
-  "current_running_instance": {
-    "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
-    "observed_spec_revision": "40",
-    "source_config_version_id": "cecfgver_6b31d1a1c660819f9580d3a39ef61ec3",
-    "published_network_policy": "unrestricted",
+  "status": "PENDING",
+  "reason": "The currently observed Cloud runtime is the existing task, not a fresh task. Its published policy remains unrestricted. A restricted-egress draft is saved but requires owner publication before fresh-task verification.",
+  "current_runtime": {
     "connectivity": "connected",
-    "runtime_variables_ready": true,
+    "observed_spec_revision": "43",
+    "published_network_policy": "unrestricted",
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "commit": "eea6812f5bb591fa6045ec18bf50612382037c1c",
-    "remote_commit_matches": true,
-    "startup_checks": "PASS; 64 unit tests, synthetic and compile checks rerun",
-    "worker_auth": "PASS",
-    "google_read": "PASS",
-    "synthetic_integration": "PASS"
+    "published_commit_at_last_direct_git_check": "ba4c7e6b746bcdb882bf2daf207f8dfadad9a895",
+    "current_task_is_not_fresh_task_evidence": true
   },
-  "required_owner_action": "Publish restricted draft revision 2, then start a separate fresh task from the published environment.",
-  "checks_required_in_fresh_task": [
-    "EDITROOM repository checkout and intended remote commit",
+  "restricted_configuration": {
+    "status": "SAVED_DRAFT_NOT_PUBLISHED",
+    "policy": "restricted",
+    "required_owner_action": "Review and publish the saved EDITROOM configuration in Cloud environment settings, then start a separate fresh task."
+  },
+  "fresh_task_checks_required": [
+    "EDITROOM checkout and intended remote commit",
     "three installed skills",
-    "Python, FFmpeg and FFprobe",
-    "worker URL and authenticated status",
-    "Google read-only readiness",
-    "synthetic tests"
+    "Python, FFmpeg, FFprobe, and locked dependencies",
+    "restricted egress enforcement and required host access",
+    "synthetic six-clip preparation and integration tests",
+    "worker status only if separately authorized and safe",
+    "Google connector read-only operations only if an authorized connector is available"
   ],
-  "spec_40_rerun_evidence": "docs/evidence/spec-40-rerun.md",
-  "current_task_is_not_fresh_task_evidence": true
+  "historical_evidence_note": "Earlier worker and Google reads were made before the confirmed OAuth exposure directive. They are historical only and do not establish current connector access or incident remediation."
 }

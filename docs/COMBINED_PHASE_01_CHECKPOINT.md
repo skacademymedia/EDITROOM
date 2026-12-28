@@ -4,41 +4,39 @@
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
-| Correct EDITROOM repository and selected checkout | PASS | Git origin is `skacademymedia/EDITROOM`; branch `main`; current remote main verified at mission start. |
-| Three approved packages verified | PASS | ZIP CRC/path checks and `docs/PACKAGE_PROVENANCE.json`; package manifest and font hashes checked. |
-| Three skills installed and discoverable | PASS | `.agents/skills/{a3-editorial-intelligence,a3-ffmpeg-execution,a3-content-registry-delivery}/SKILL.md`. |
-| Approved behavior and schemas preserved | PASS | Original package trees copied without edits; V5.3 reference validation passed. |
-| Lightweight setup | PASS | Python 3.12.14, FFmpeg 7.1.5, FFprobe available; saved install script rerun and `pip check` passed. |
-| Skill 02 local synthetic preparation | PASS | Six synthetic clips prepared by local FFmpeg; zero worker calls and zero production renders. |
-| Local package and integration checks | PASS | Commands and counts below. |
-| Secret scan | PASS | 104 staged files scanned for private keys, access tokens, worker bearer literals, and OAuth refresh values; no credential patterns matched. The removed placeholder contained no secret-bearing content. |
-| Remote EDITROOM commit verified | PASS | Local and remote `main` matched at `eea6812f5bb591fa6045ec18bf50612382037c1c` before this evidence refresh; the refreshed evidence will be pushed and checked. |
-| Cloud configuration saved and published | PENDING | Published version `cecfgver_6b31d1a1c660819f9580d3a39ef61ec3` is applied at spec 40 with unrestricted networking. Restricted egress required by the latest closure instructions is saved in draft revision 2 and needs publication. |
-| Fresh Cloud task started and verified | PENDING | Current runtime spec 40 passed checks; a separate fresh task has not been verified. |
-| Worker authenticated | PASS | Sanitized evidence in `docs/evidence/cloud-readiness.json`. |
-| Google read operations | PASS | Registry tabs/headers, 720 CCE/CSE joins, 720 audio and 24 video metadata reads, selected linked Docs, four live account IDs, and output folder read. |
-| Three-skill contract integration | PASS | Repository tests verify Skill 01 decision validation and Skill 02 receipt to Skill 03 contract. |
-| Synthetic end-to-end planning | PASS | Skill 03 synthetic qualification plus integration fixtures; no external writes. |
+| Correct repository and branch | PASS | `skacademymedia/EDITROOM`, `main`; local, fetched remote, and `git ls-remote` matched at `ba4c7e6b746bcdb882bf2daf207f8dfadad9a895` before these uncommitted changes. |
+| Three approved packages verified and installed | PASS | `docs/PACKAGE_PROVENANCE.json`; all three `.agents/skills/*/SKILL.md` files and package contents present. |
+| Approved skill behavior and schemas preserved | PASS | Skill 01 and Skill 02 reference validators passed; package trees were not edited in this correction. |
+| Reproducible lightweight setup | PASS | pinned lock file, Python/FFmpeg/FFprobe setup documented; `pip check` passed. |
+| Local package and synthetic tests | PASS | 59 Skill 03 tests + 18 repository tests; six synthetic clips prepared; synthetic delivery planning and reconciliation passed. |
+| Connector adapter | PENDING | Structured JSON adapter and synthetic contract tests pass. Live Google connector operations cannot be exercised because no Google connector is available in this task's tool catalog. |
+| Actual Drive video and narration materialization | PENDING | No local source bytes or authorized Drive download tool available. Owner can attach the two authorized downloaded files; see `docs/CONNECTOR_HANDOFF.md`. |
+| Secret-safe logging and repository checks | PASS | Entry-point redaction/fail-closed tests pass; `compileall`, `pip check`, and `git diff --check` pass. Incident remediation remains separate and open. |
+| Previous OAuth exposure remediated | FAIL | Confirmed incident remains unresolved; coordinated owner security action required. |
+| Remote implementation persistence | PENDING | Changes are currently local and uncommitted; final commit and push verification required. |
+| Restricted Cloud configuration published | PENDING | Restricted configuration draft saved; published environment still reports unrestricted egress. |
+| Fresh task verified | PENDING | No separate task has been created from a published restricted configuration. |
+| Production boundaries | PASS | render 0, Drive upload 0, registry write 0, schedule not activated. |
 
-## Commands and actual results
+## Commands and results
 
 ```text
 .venv/bin/python .agents/skills/a3-editorial-intelligence/scripts/validate_decision.py .agents/skills/a3-editorial-intelligence/evaluation/v5.3-reference-decision.json -> PASS
 .venv/bin/python .agents/skills/a3-ffmpeg-execution/scripts/editorial_validation.py .agents/skills/a3-ffmpeg-execution/examples/v5.3-reference-decision.json -> PASS
-.venv/bin/python tests/qualify_skill02_synthetic.py -> PASS; six synthetic clips prepared locally, worker calls 0
+.venv/bin/python tests/qualify_skill02_synthetic.py -> PASS; 6 synthetic clips, worker_calls=0, production_render_count=0
 .venv/bin/python .agents/skills/a3-content-registry-delivery/tests/validate_schema.py -> PASS
-.venv/bin/python .agents/skills/a3-content-registry-delivery/tests/qualify_synthetic.py -> PASS; 4 uploads, 16 synthetic rows in fake API; live writes 0
-.venv/bin/python -m unittest discover -s .agents/skills/a3-content-registry-delivery/tests -p 'test_*.py' -v -> 59 tests PASS
-.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v -> 5 tests PASS
+.venv/bin/python .agents/skills/a3-content-registry-delivery/tests/qualify_synthetic.py -> PASS; fake API only, 4 uploads, 16 records, recovery/reconciliation passed, live_writes=0
+.venv/bin/python -m unittest discover -s .agents/skills/a3-content-registry-delivery/tests -p 'test_*.py' -v -> 59 passed
+.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v -> 18 passed
 .venv/bin/python -m compileall -q scripts tests .agents/skills -> PASS
-.venv/bin/python -m pip check -> PASS (No broken requirements found)
-.venv/bin/python scripts/a3_cloud_readiness.py -> worker and Google read checks PASS
-git diff --cached --check -> PASS (CRLF package files and whitespace-preserved font license lines retained)
+.venv/bin/python -m pip check -> PASS
+git diff --check -> PASS
 ```
 
-## Owner actions still needed
+## Owner actions
 
-1. Attach `A3_EDIT_ROOM_FFMPEG_CLOUD_TOKEN_HANDOFF_2026-12-27.md` if its worker image/font evidence is needed for the next authorized render phase. The required evidence fields are listed in `docs/A3_SKILLS_CLOUD_SETUP.md`.
-2. Publish restricted network draft revision 2, then start a separate fresh task and rerun startup, worker, Google read-only, and synthetic checks there.
+1. Review and publish the saved restricted-egress EDITROOM Cloud configuration in environment settings. The current draft lists the worker host, Google API hosts, and package indexes. Then start a separate fresh task to verify startup and network enforcement.
+2. Complete coordinated response for the confirmed OAuth exposure. Do not treat connector usage or these fail-closed wrappers as incident closure.
+3. If actual media qualification is needed now, obtain authorized source video and narration downloads through the owner's Google Drive connector and attach both files to this task.
 
 No production pilot is authorized by this checkpoint.

@@ -12,8 +12,9 @@ sys.path.insert(0, str(ROOT / ".agents/skills/a3-content-registry-delivery/scrip
 from input_identity import validate_set
 
 
-def build(binding_path: Path, receipt_root: Path) -> dict:
-    binding = json.loads(binding_path.read_text(encoding="utf-8"))
+def build_from_binding(binding: dict, receipt_root: Path) -> dict:
+    if not isinstance(binding, dict):
+        raise ValueError("Authoritative binding must be a JSON object")
     for field in ("content_id", "offer_id", "content_type", "styles"):
         if field not in binding:
             raise ValueError(f"Missing authoritative binding field: {field}")
@@ -42,6 +43,11 @@ def build(binding_path: Path, receipt_root: Path) -> dict:
     # Validate the package contract and real file hashes before emitting JSON.
     validate_set(candidate, receipt_root)
     return candidate
+
+
+def build(binding_path: Path, receipt_root: Path) -> dict:
+    binding = json.loads(binding_path.read_text(encoding="utf-8"))
+    return build_from_binding(binding, receipt_root)
 
 
 def main() -> int:
