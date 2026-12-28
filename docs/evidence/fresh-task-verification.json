@@ -1,18 +1,32 @@
 {
   "status": "PENDING",
-  "reason": "The currently observed Cloud runtime is the existing task, not a fresh task. Its published policy remains unrestricted. A restricted-egress draft is saved but requires owner publication before fresh-task verification.",
+  "reason": "The current managed Cloud instance is connected and running at spec revision 46, but it still enforces unrestricted egress. The saved restricted policy is a draft and has not been published. This instance is the same managed environment observed in prior checks, so it does not establish a fresh task from the restricted configuration.",
   "current_runtime": {
+    "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
     "connectivity": "connected",
-    "observed_spec_revision": "43",
+    "observed_spec_revision": "46",
+    "source_config_version_id": "cecfgver_6b32a530645c819fbb955f50d6e7a9f7",
+    "latest_published_config_version_id": "cecfgver_6b32a530645c819fbb955f50d6e7a9f7",
     "published_network_policy": "unrestricted",
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "published_commit_at_last_direct_git_check": "ba4c7e6b746bcdb882bf2daf207f8dfadad9a895",
     "current_task_is_not_fresh_task_evidence": true
   },
   "restricted_configuration": {
     "status": "SAVED_DRAFT_NOT_PUBLISHED",
+    "draft_revision": 2,
     "policy": "restricted",
+    "allowed_domains": [
+      "ffmpeg.skartsacademy.com",
+      "sheets.googleapis.com",
+      "drive.googleapis.com",
+      "docs.googleapis.com",
+      "oauth2.googleapis.com",
+      "www.googleapis.com",
+      "upload.googleapis.com",
+      "pypi.org",
+      "files.pythonhosted.org"
+    ],
     "required_owner_action": "Review and publish the saved EDITROOM configuration in Cloud environment settings, then start a separate fresh task."
   },
   "fresh_task_checks_required": [
