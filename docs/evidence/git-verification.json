@@ -1,14 +1,24 @@
 {
   "repository": "skacademymedia/EDITROOM",
   "branch": "main",
-  "last_verified_remote_main_before_spec_40_evidence_refresh": "eea6812f5bb591fa6045ec18bf50612382037c1c",
+  "local_commit": "04c01b1dd4d4bd160453979d9e69ce9077fb6589",
+  "remote_commit": "04c01b1dd4d4bd160453979d9e69ce9077fb6589",
+  "verification_commands": [
+    "git fetch origin main",
+    "git rev-parse HEAD",
+    "git rev-parse origin/main",
+    "git ls-remote origin refs/heads/main"
+  ],
   "push_result": "PASS",
-  "remote_files_verified": [
+  "remote_files_verified_at_commit": [
     ".agents/skills/a3-editorial-intelligence/SKILL.md",
     ".agents/skills/a3-ffmpeg-execution/SKILL.md",
     ".agents/skills/a3-content-registry-delivery/SKILL.md",
-    "scripts/a3_build_delivery_input.py",
-    "docs/COMBINED_PHASE_01_REPORT.md"
+    "scripts/a3_connector_handoff.py",
+    "scripts/a3_media_probe.py",
+    "tests/test_connector_handoff.py",
+    "tests/test_media_materialization.py",
+    "docs/CONNECTOR_HANDOFF.md"
   ],
   "force_push": false,
   "skmedia_modified": false

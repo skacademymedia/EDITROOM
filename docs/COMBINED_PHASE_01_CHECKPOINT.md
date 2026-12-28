@@ -4,7 +4,7 @@
 
 | Criterion | Status | Evidence |
 | --- | --- | --- |
-| Correct repository and branch | PASS | `skacademymedia/EDITROOM`, `main`; local, fetched remote, and `git ls-remote` matched at `ba4c7e6b746bcdb882bf2daf207f8dfadad9a895` before these uncommitted changes. |
+| Correct repository and branch | PASS | `skacademymedia/EDITROOM`, `main`; correction commit `04c01b1dd4d4bd160453979d9e69ce9077fb6589` is present in local and remote `main`. |
 | Three approved packages verified and installed | PASS | `docs/PACKAGE_PROVENANCE.json`; all three `.agents/skills/*/SKILL.md` files and package contents present. |
 | Approved skill behavior and schemas preserved | PASS | Skill 01 and Skill 02 reference validators passed; package trees were not edited in this correction. |
 | Reproducible lightweight setup | PASS | pinned lock file, Python/FFmpeg/FFprobe setup documented; `pip check` passed. |
@@ -13,7 +13,7 @@
 | Actual Drive video and narration materialization | PENDING | No local source bytes or authorized Drive download tool available. Owner can attach the two authorized downloaded files; see `docs/CONNECTOR_HANDOFF.md`. |
 | Secret-safe logging and repository checks | PASS | Entry-point redaction/fail-closed tests pass; `compileall`, `pip check`, and `git diff --check` pass. Incident remediation remains separate and open. |
 | Previous OAuth exposure remediated | FAIL | Confirmed incident remains unresolved; coordinated owner security action required. |
-| Remote implementation persistence | PENDING | Changes are currently local and uncommitted; final commit and push verification required. |
+| Remote implementation persistence | PASS | `git push origin main` succeeded; `git ls-remote origin refs/heads/main` returned `04c01b1dd4d4bd160453979d9e69ce9077fb6589`. |
 | Restricted Cloud configuration published | PENDING | Restricted configuration draft saved; published environment still reports unrestricted egress. |
 | Fresh task verified | PENDING | No separate task has been created from a published restricted configuration. |
 | Production boundaries | PASS | render 0, Drive upload 0, registry write 0, schedule not activated. |

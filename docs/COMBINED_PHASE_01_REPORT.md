@@ -4,7 +4,7 @@
 
 Repository: `skacademymedia/EDITROOM`, branch `main`. The three approved skill trees remain installed under `.agents/skills/`. No production render, worker job, Drive upload, registry write, social publication, or schedule activation was performed. `skmedia` was not changed.
 
-At the final correction checkpoint, local `main`, `origin/main`, and GitHub `refs/heads/main` all resolved to `ba4c7e6b746bcdb882bf2daf207f8dfadad9a895`. The implementation in this report is a subsequent local working-tree change and still needs its commit/push verification.
+The correction was committed and pushed to `main`. Local `HEAD`, `origin/main`, and GitHub `refs/heads/main` resolved to `04c01b1dd4d4bd160453979d9e69ce9077fb6589` immediately after push. The remote contains the connector handoff, media probe, tests, and corrected documentation.
 
 ## Connector and media boundary
 
