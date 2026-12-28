@@ -1,8 +1,7 @@
 {
   "repository": "skacademymedia/EDITROOM",
   "branch": "main",
-  "implementation_commit": "fac3e20b70beb5516e5747fb8293788d18d77de9",
-  "remote_main_sha_at_verification": "fac3e20b70beb5516e5747fb8293788d18d77de9",
+  "last_verified_remote_main_before_spec_37_evidence_refresh": "ba50be1e86aa3a34b10340001ee7866706cd6d58",
   "push_result": "PASS",
   "remote_files_verified": [
     ".agents/skills/a3-editorial-intelligence/SKILL.md",
