@@ -1,23 +1,23 @@
 {
-  "status": "CURRENT_RUNTIME_SPEC_37_V1_PASS_FRESH_TASK_PENDING",
-  "reason": "Published spec 37 is applied and the user authorized unrestricted networking for Edit Room v1. The current runtime passed startup, unit, synthetic, worker, and Google read-only checks. A separate fresh task has not been observed.",
+  "status": "CURRENT_RUNTIME_SPEC_40_PASS_FRESH_TASK_PENDING",
+  "reason": "Published spec 40 is applied. The current runtime passed startup, unit, synthetic, worker, and Google read-only checks. The latest closure instructions require restricted egress, which is saved in draft revision 2 but not published. A separate fresh task has not been observed.",
   "current_running_instance": {
     "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
-    "observed_spec_revision": "37",
-    "source_config_version_id": "cecfgver_6b31ccfd2498819f9c9e079c86b63cc3",
+    "observed_spec_revision": "40",
+    "source_config_version_id": "cecfgver_6b31d1a1c660819f9580d3a39ef61ec3",
     "published_network_policy": "unrestricted",
     "connectivity": "connected",
     "runtime_variables_ready": true,
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "commit": "ba50be1e86aa3a34b10340001ee7866706cd6d58",
+    "commit": "eea6812f5bb591fa6045ec18bf50612382037c1c",
     "remote_commit_matches": true,
     "startup_checks": "PASS; 64 unit tests, synthetic and compile checks rerun",
     "worker_auth": "PASS",
     "google_read": "PASS",
     "synthetic_integration": "PASS"
   },
-  "required_owner_action": "Start a separate fresh task from the published v1 environment.",
+  "required_owner_action": "Publish restricted draft revision 2, then start a separate fresh task from the published environment.",
   "checks_required_in_fresh_task": [
     "EDITROOM repository checkout and intended remote commit",
     "three installed skills",
@@ -26,6 +26,6 @@
     "Google read-only readiness",
     "synthetic tests"
   ],
-  "spec_37_v1_rerun_evidence": "docs/evidence/spec-37-v1-rerun.md",
+  "spec_40_rerun_evidence": "docs/evidence/spec-40-rerun.md",
   "current_task_is_not_fresh_task_evidence": true
 }

@@ -12,9 +12,9 @@
 | Skill 02 local synthetic preparation | PASS | Six synthetic clips prepared by local FFmpeg; zero worker calls and zero production renders. |
 | Local package and integration checks | PASS | Commands and counts below. |
 | Secret scan | PASS | 104 staged files scanned for private keys, access tokens, worker bearer literals, and OAuth refresh values; no credential patterns matched. The removed placeholder contained no secret-bearing content. |
-| Remote EDITROOM commit verified | PASS | Local and remote `main` matched at `ba50be1e86aa3a34b10340001ee7866706cd6d58` before this evidence refresh; the refreshed evidence will be pushed and checked. |
-| Cloud configuration saved and published | PASS | Published version `cecfgver_6b31ccfd2498819f9c9e079c86b63cc3` is applied at spec 37. Unrestricted networking is authorized for Edit Room v1. |
-| Fresh Cloud task started and verified | PENDING | Current runtime spec 37 passed checks; a separate fresh task has not been verified. |
+| Remote EDITROOM commit verified | PASS | Local and remote `main` matched at `eea6812f5bb591fa6045ec18bf50612382037c1c` before this evidence refresh; the refreshed evidence will be pushed and checked. |
+| Cloud configuration saved and published | PENDING | Published version `cecfgver_6b31d1a1c660819f9580d3a39ef61ec3` is applied at spec 40 with unrestricted networking. Restricted egress required by the latest closure instructions is saved in draft revision 2 and needs publication. |
+| Fresh Cloud task started and verified | PENDING | Current runtime spec 40 passed checks; a separate fresh task has not been verified. |
 | Worker authenticated | PASS | Sanitized evidence in `docs/evidence/cloud-readiness.json`. |
 | Google read operations | PASS | Registry tabs/headers, 720 CCE/CSE joins, 720 audio and 24 video metadata reads, selected linked Docs, four live account IDs, and output folder read. |
 | Three-skill contract integration | PASS | Repository tests verify Skill 01 decision validation and Skill 02 receipt to Skill 03 contract. |
@@ -39,6 +39,6 @@ git diff --cached --check -> PASS (CRLF package files and whitespace-preserved f
 ## Owner actions still needed
 
 1. Attach `A3_EDIT_ROOM_FFMPEG_CLOUD_TOKEN_HANDOFF_2026-12-27.md` if its worker image/font evidence is needed for the next authorized render phase. The required evidence fields are listed in `docs/A3_SKILLS_CLOUD_SETUP.md`.
-2. Start a separate fresh task from the published v1 environment and rerun startup, worker, Google read-only, and synthetic checks there.
+2. Publish restricted network draft revision 2, then start a separate fresh task and rerun startup, worker, Google read-only, and synthetic checks there.
 
 No production pilot is authorized by this checkpoint.

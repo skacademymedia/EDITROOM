@@ -9,7 +9,7 @@ The approved three-skill packages were installed directly into `skacademymedia/E
 - Repository: `skacademymedia/EDITROOM`
 - Target branch at start: `main`
 - Starting commit and remote `main`: `28f12b856e7b962cd4d01f44a76a2d29d7db2c2b`
-- At the start of the spec 37 evidence refresh, local and remote `main` both matched at `ba50be1e86aa3a34b10340001ee7866706cd6d58`; all three skill entry points and integration files were present at that remote ref. This evidence refresh is being pushed and checked separately.
+- At the start of the spec 40 evidence refresh, local and remote `main` both matched at `eea6812f5bb591fa6045ec18bf50612382037c1c`; all three skill entry points and integration files were present at that remote ref. This evidence refresh is being pushed and checked separately.
 - Installed skill directories: `.agents/skills/a3-editorial-intelligence/`, `.agents/skills/a3-ffmpeg-execution/`, `.agents/skills/a3-content-registry-delivery/`
 - Package archive hashes, file inventories, manifest results, and font hashes: `docs/PACKAGE_PROVENANCE.json`
 - Complete delivery package manifest: 30 entries verified; all matched size and SHA-256.
@@ -34,9 +34,9 @@ Evidence and exact commands are recorded in `docs/evidence/` and `docs/COMBINED_
 - Repository adapter integration tests: 5 tests PASS.
 - Python compilation and dependency checks: see checkpoint.
 - Worker deployed-image and actual libass font-selection evidence: PENDING. Worker status does not advertise image or font selection details, and the handoff file is absent. No render was submitted.
-- Remote EDITROOM implementation and spec 37 evidence are verified at `ba50be1e86aa3a34b10340001ee7866706cd6d58`.
-- Cloud config version `cecfgver_6b31ccfd2498819f9c9e079c86b63cc3` is published and applied at spec 37. The user explicitly authorized unrestricted networking for Edit Room v1.
-- The current spec 37 runtime passed startup checks, 64 unit tests, synthetic preparation, worker authentication, and Google read-only qualification. A separate fresh task remains unverified; see `docs/evidence/spec-37-v1-rerun.md`.
+- Remote EDITROOM implementation and spec 37 evidence are verified at `eea6812f5bb591fa6045ec18bf50612382037c1c`.
+- Cloud config version `cecfgver_6b31d1a1c660819f9580d3a39ef61ec3` is published and applied at spec 40 with unrestricted networking. The latest pasted closure instructions require restricted egress; that policy is saved in draft revision 2 and needs publication.
+- The current spec 40 runtime passed startup checks, 64 unit tests, synthetic preparation, worker authentication, and Google read-only qualification. A separate fresh task remains unverified; see `docs/evidence/spec-40-rerun.md`.
 
 ## Production counts
 
