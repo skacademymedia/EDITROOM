@@ -5,7 +5,7 @@ The input is the exact a3-editorial-decision/v1 schema from Skill 01 V1.0. The p
 ## Inputs
 
 - decision is a READY Skill 01 JSON with identity, narration, shots, camera, typography and review.
-- sources is a JSON object mapping every shot_id to an object with path and trim_in_frame. Trim offsets use 30 FPS prepared frames.
+- sources is a JSON object mapping every shot_id to an object with a local `path` and an explicitly reviewed nonnegative `trim_in_frame`. Trim offsets use 30 FPS prepared frames. Skill 02 calculates the exclusive `trim_out_frame` from the selected audio-aligned frame allocation and validates it against the FFprobed source duration. Missing trim inputs fail closed; the template's null values require completion from media evidence.
 - narration is the original audio master matching the decision.
 - work is a dedicated writable directory. A nonempty directory without a matching receipt is rejected.
 - config optionally supplies zoom_factor and motion_scales_by_id. Reference overrides are part of the execution identity.

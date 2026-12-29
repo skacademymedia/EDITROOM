@@ -73,9 +73,12 @@ def preparation_filter(shot, source_info, *, zoom_factor=1.10):
         raise MediaConflict("Non-square pixels need an approved framing decision")
     if abs(w/h - 9/16) > 0.00001:
         raise MediaConflict("Source aspect ratio needs an approved crop or pad decision")
-    trim = int(shot.get("trim_in_frame", 0))
+    trim = shot.get("trim_in_frame")
+    trim_out = shot.get("trim_out_frame")
     count = int(shot["frame_count"])
-    if trim < 0 or count <= 0 or (trim+count)/30 > source_info["duration_s"] + 0.0005:
+    if (type(trim) is not int or type(trim_out) is not int or trim < 0 or
+            count <= 0 or trim_out - trim != count or
+            trim_out/30 > source_info["duration_s"] + 0.0005):
         raise MediaConflict("Requested trim exceeds source duration")
     filters = []
     if (w,h) != (720,1280):
@@ -85,7 +88,7 @@ def preparation_filter(shot, source_info, *, zoom_factor=1.10):
         # The padding only supplies MCI lookahead. Selected frames are bounded
         # by the measured source duration before the padding is added.
         filters.extend(["tpad=stop_mode=clone:stop_duration=0.25", MCI])
-    filters.extend([f"trim=start_frame={trim}:end_frame={trim+count}","setpts=PTS-STARTPTS"])
+    filters.extend([f"trim=start_frame={trim}:end_frame={trim_out}","setpts=PTS-STARTPTS"])
     transform = build_filter(shot, zoom_factor=zoom_factor)
     if transform:
         filters.append(transform)
@@ -132,5 +135,5 @@ def prepare_shot(source, dest, shot, *, ffmpeg="ffmpeg", ffprobe="ffprobe",
         if temp.exists():
             temp.unlink()
     return {"source_sha256":digest, "prepared_sha256":output_sha, "path":str(dest),
-            "probe":q, "frame_continuity":continuity, "preparation_seconds":round(elapsed,3),
+            "source_probe":info, "probe":q, "frame_continuity":continuity, "preparation_seconds":round(elapsed,3),
             "filter":vf, "full_decode_exit_code":0}

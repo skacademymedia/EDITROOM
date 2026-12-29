@@ -24,6 +24,6 @@ Read destination Sheet1 by header. Require each field once. Write only complete 
 
 The logical key is CONTENT_ID, OFFER_ID, STYLE_ID and PE_ACCOUNT_ID. Preserve matching records and their downstream fields. Unknown statuses or conflicting values require review. The configured consumed statuses must come from the verified Posting Engine contract.
 
-The SEO parser expects a single standalone CTA line and posting hashtags. It preserves Unicode and case. Multiple candidate lines, missing hashtags or an invalid CTA require review. A clearly labeled CTA line is also accepted.
+The SEO parser accepts a standalone CTA keyword, labeled `CTA`/`CTA Keyword` and `Caption` fields, and a `Hashtags` field in separate Google Docs paragraphs. A caption field must be `Comment` followed by the same exact keyword as the CTA field. It preserves keyword case, Unicode hashtags and first-occurrence hashtag order. Conflicting CTA/caption values, missing hashtags or an unclear layout require review; no keyword is inferred.
 
 Dates and times are written as native Sheets serial values with date and time formats on the new cells. The workbook locale and timezone remain unchanged.

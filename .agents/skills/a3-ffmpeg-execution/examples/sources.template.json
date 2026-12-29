@@ -1,26 +1,32 @@
 {
   "shot01": {
     "path": "<source-directory>/clip01.mp4",
-    "trim_in_frame": 0
+    "trim_in_frame": null,
+    "trim_out_frame": null
   },
   "shot02": {
     "path": "<source-directory>/clip02.mp4",
-    "trim_in_frame": 0
+    "trim_in_frame": null,
+    "trim_out_frame": null
   },
   "shot03": {
     "path": "<source-directory>/clip03.mp4",
-    "trim_in_frame": 0
+    "trim_in_frame": null,
+    "trim_out_frame": null
   },
   "shot04": {
     "path": "<source-directory>/clip04.mp4",
-    "trim_in_frame": 0
+    "trim_in_frame": null,
+    "trim_out_frame": null
   },
   "shot05": {
     "path": "<source-directory>/clip05.mp4",
-    "trim_in_frame": 0
+    "trim_in_frame": null,
+    "trim_out_frame": null
   },
   "shot06": {
     "path": "<source-directory>/clip06.mp4",
-    "trim_in_frame": 0
+    "trim_in_frame": null,
+    "trim_out_frame": null
   }
 }

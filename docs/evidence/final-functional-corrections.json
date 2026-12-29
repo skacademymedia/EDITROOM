@@ -1,0 +1,74 @@
+{
+  "schema": "a3-editroom-functional-corrections/v1",
+  "original_package_provenance": "docs/PACKAGE_PROVENANCE.json remains unchanged",
+  "changed_skill_files": [
+    {
+      "path": ".agents/skills/a3-content-registry-delivery/references/registry-contract.md",
+      "source_package_sha256": "336702fabf62d3c54d62650a1d536daa87f09ae226e56b9781bb98a795236a9b",
+      "current_sha256": "6211662d2f002523ddafe9e4467469184264fc3f53cc0fa381dd4e2de267fee9"
+    },
+    {
+      "path": ".agents/skills/a3-content-registry-delivery/scripts/seo_metadata.py",
+      "source_package_sha256": "6333c4199f3e086e0759b5e5a0dbea7569b5a147422e2734d1dd56586cfc8938",
+      "current_sha256": "e2ed621c5e7b22dd5914b2653801dcf896f33d5b9df622dcb2ead5728ddca1a5"
+    },
+    {
+      "path": ".agents/skills/a3-content-registry-delivery/tests/test_delivery.py",
+      "source_package_sha256": "ac507cc962678bbbcb4b6becf1008a67a870245734bdaafc8dd2a7f0feaba9ca",
+      "current_sha256": "0d4e297214c9ee3424e6bbdfd096a33354833073fefb5edd065e8706afef14d7"
+    },
+    {
+      "path": ".agents/skills/a3-ffmpeg-execution/examples/sources.template.json",
+      "source_package_sha256": "447399dbcbf5026b11027e7acd6929cf4cd6b22a899476fcc6ce022a9e35b677",
+      "current_sha256": "3ba0520cfb7b759961e31fe98c7d6676d951e89aacaeceb76a0290421a6c5440"
+    },
+    {
+      "path": ".agents/skills/a3-ffmpeg-execution/references/EDITORIAL_DECISION_INTEGRATION.md",
+      "source_package_sha256": "ee73da01b76984ea0ff96a48d84083e89d17cb7564490834c5c93d4329f46dbd",
+      "current_sha256": "a991b8542698ae2ffbc23423939090ebb727e524e81729a50a101d0d2072d0ed"
+    },
+    {
+      "path": ".agents/skills/a3-ffmpeg-execution/scripts/audio_timeline.py",
+      "source_package_sha256": "4141ff76ccc052e7b3d8c5cf12f2787480ca44d16c2ea075d8af127a52451016",
+      "current_sha256": "abbd535d928360a4a25c217110ba153e1249859363222727063c7555e4380ef1"
+    },
+    {
+      "path": ".agents/skills/a3-ffmpeg-execution/scripts/execute_render.py",
+      "source_package_sha256": "025d632a98c79b348f6fb472e59386aeed2c7b724a5b6b058c9e54445b5d5616",
+      "current_sha256": "882113384ea98617071a1af4f1825ca94552b05f4350b8970833d259e01a0117"
+    },
+    {
+      "path": ".agents/skills/a3-ffmpeg-execution/scripts/media_preparation.py",
+      "source_package_sha256": "4387198d85d82253f2ea7658393bf46c595bc7997f18362c64cf63cc5d4f1e17",
+      "current_sha256": "ca8287abe0a0c1001d1ff71e2bffc3be2d0c77eae150e92c1370ea0dc6701d2d"
+    }
+  ],
+  "live_seo_document_reproduction": "PENDING_SANITIZED_LIVE_TEXT_NOT_AVAILABLE_IN_TASK",
+  "live_trim_binding": "PENDING_ACTUAL_LOCAL_MEDIA_AND_EVIDENCE",
+  "skill03_package_tests": {
+    "passed": 73,
+    "failed": 0
+  },
+  "repository_tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "synthetic_skill02_preparation": {
+    "status": "PASS",
+    "clips": 6,
+    "timeline_frames": 741,
+    "caption_cues": 11,
+    "worker_calls": 0
+  },
+  "synthetic_skill03_plan_only": {
+    "status": "PASS",
+    "planned_records": 16,
+    "fake_uploads": 0,
+    "fake_appends": 0
+  },
+  "production_render_count": 0,
+  "drive_upload_count": 0,
+  "registry_write_count": 0,
+  "schedule_activation": "NOT_ACTIVATED",
+  "shared_google_oauth_variables_read": false
+}

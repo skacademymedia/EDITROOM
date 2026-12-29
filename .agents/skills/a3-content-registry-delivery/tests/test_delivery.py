@@ -57,7 +57,8 @@ class FakeGoogle:
         self.files, self.rows, self.uploads, self.appends = {}, [], 0, 0
         self.fail_upload = self.partial_write = False
         self.fail_upload_at = None
-        self.doc = "#NeckPain #DeskWork #தமிழ், #NeckPain\nNECK\n"
+        self.doc = ("SEO Metadata\nCaption: Comment NECK\nCTA: NECK\n"
+                    "Hashtags: #NeckPain #DeskWork #தமிழ், #NeckPain\n")
         self.revision = "revision-1"
         self.accounts = ["ACC_001", "ACC_002", "ACC_003", "ACC_004"]
 
@@ -197,6 +198,25 @@ class MetadataTests(unittest.TestCase):
         self.assertEqual(extract("#NeckPain #DeskWork #AcupunctureTamil #SKAcademy\nNECK"),
                          {"cta": "NECK", "caption": "Comment NECK",
                           "hashtags": "#NeckPain #DeskWork #AcupunctureTamil #SKAcademy"})
+
+    def test_sanitized_google_doc_paragraph_layout(self):
+        fixture = (Path(__file__).resolve().parents[4] / "tests/fixtures/seo_document_paragraph_layout.txt").read_text()
+        self.assertEqual(extract(fixture),
+                         {"cta": "NECK", "caption": "Comment NECK",
+                          "hashtags": "#NeckPain #DeskWork #AcupunctureTamil #SKAcademy"})
+
+    def test_inline_caption_cta_and_hashtag_labels(self):
+        self.assertEqual(extract("Caption: Comment NECK\nCTA: NECK\nHashtags: #NeckPain #DeskWork"),
+                         {"cta": "NECK", "caption": "Comment NECK",
+                          "hashtags": "#NeckPain #DeskWork"})
+
+    def test_caption_and_cta_disagreement_is_ambiguous(self):
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous CTA"):
+            extract("Caption: Comment NECK\nCTA: BACK\nHashtags: #NeckPain")
+
+    def test_caption_without_keyword_is_not_invented(self):
+        with self.assertRaisesRegex(ValueError, "must be Comment followed"):
+            extract("Caption: Comment\nHashtags: #NeckPain")
 
     def test_unicode_punctuation_and_duplicates(self):
         self.assertEqual(extract("#தமிழ், #Pain! #தமிழ்\nமுழு பெயர்")["hashtags"], "#தமிழ் #Pain")

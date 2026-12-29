@@ -26,6 +26,23 @@ def font_files():
         paths[family]=p
     return paths
 
+def validate_source_mapping(decision, mapping):
+    expected = {shot["shot_id"] for shot in decision.get("shots", [])}
+    if not isinstance(mapping, dict) or set(mapping) != expected or len(expected) != 6:
+        raise ValueError("Source map must cover exactly the six ordered editorial shots")
+    trims = {}
+    for shot_id, entry in mapping.items():
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str) or not entry["path"]:
+            raise ValueError("Every source binding needs a local path")
+        trim = entry.get("trim_in_frame")
+        if type(trim) is not int or trim < 0:
+            raise ValueError("Every source binding needs an explicit nonnegative trim_in_frame")
+        trim_out = entry.get("trim_out_frame")
+        if trim_out is not None and (type(trim_out) is not int or trim_out <= trim):
+            raise ValueError("trim_out_frame must be a greater exclusive frame boundary")
+        trims[shot_id] = trim
+    return trims
+
 def prepare(args):
     prepare_started=time.monotonic()
     from audio_timeline import validate_editorial, inspect_narration, compile_timeline
@@ -38,14 +55,13 @@ def prepare(args):
     options=read(args.caption_options) if args.caption_options else {}
     mapping=read(args.sources)
     inputs={s["reference"]:s for s in decision["identity"]["source_inputs"] if s["kind"]=="source_shot"}
-    if set(mapping)!=set(s["shot_id"] for s in decision["shots"]):
-        raise ValueError("Source map must cover exactly the ordered editorial shots")
+    trims=validate_source_mapping(decision,mapping)
     # Caption and motion overrides are technical inputs and therefore part of identity.
     identity_config={"profile":config,"caption_options":options,
                      "font_manifest_sha256":file_sha256(ROOT/"assets/font-manifest.json"),
                      "caption_template_sha256":file_sha256(ROOT/"assets/caption-style-v1.ass"),
                      "caption_renderer_sha256":file_sha256(ROOT/"scripts/caption_renderer.py"),
-                     "trim_in_frames":{k:v.get("trim_in_frame",0) for k,v in mapping.items()}}
+                     "trim_in_frames":trims}
     request,idem=execution_identity(decision,identity_config)
     root=Path(args.work).resolve()
     receipt_path=root/"execution-receipt.json"
@@ -61,8 +77,11 @@ def prepare(args):
     timings=dict(receipt.data.get("stage_seconds",{}))
     t=time.monotonic()
     narration=inspect_narration(args.narration,decision,ffprobe=args.ffprobe)
-    trims={sid:entry.get("trim_in_frame",0) for sid,entry in mapping.items()}
     timeline=compile_timeline(decision,narration,trim_in_frames=trims)
+    for shot in timeline["shots"]:
+        supplied = mapping[shot["shot_id"]].get("trim_out_frame")
+        if supplied is not None and supplied != shot["trim_out_frame"]:
+            raise ValueError("trim_out_frame does not match the selected timeline frame count")
     scales=config.get("motion_scales_by_id",{})
     for shot in timeline["shots"]:
         original=next(s for s in decision["shots"] if s["shot_id"]==shot["shot_id"])
@@ -120,7 +139,9 @@ def prepare(args):
     else: shutil.copyfile(args.narration,audio)
     manifest=build_manifest(request,timeline,prepared,audio,caption)
     atomic_write_json(root/"prepared-plan.json",{"manifest":manifest,"timeline":timeline,
-        "prepared":[{"file":f"prepared/clip{i:02d}.mp4","sha256":r["prepared_sha256"]} for i,r in enumerate(prepared,1)],
+        "prepared":[{"file":f"prepared/clip{i:02d}.mp4","sha256":r["prepared_sha256"],
+                      "source_probe":r["source_probe"],"probe":r["probe"],
+                      "frame_continuity":r["frame_continuity"]} for i,r in enumerate(prepared,1)],
         "audio_file":audio.name,"caption_file":caption.name,"narration_duration_s":narration["duration_s"],
         "caption_sha256":file_sha256(caption),"audio_sha256":narration["sha256"]})
     timings["prepare_wall_current_invocation"]=round(time.monotonic()-prepare_started,3)

@@ -60,7 +60,7 @@ def connector_fixture(root: Path) -> dict:
             "cse": {"spreadsheet_id": CSE, "tab": "Sheet1", "sheet_id": 0,
                     "headers": cse_headers, "rows": cse_rows},
             "seo_document": {"document_id": "12345678901234567890", "revision": "synthetic-rev-1",
-                             "text": "CTA: Reply now\n#SyntheticTag"},
+                             "text": "SEO Metadata\nCaption\nComment Reply now\nCTA Keyword\nReply now\nHashtags\n#SyntheticTag"},
         },
         "account_registry": {"spreadsheet_id": ACCOUNT_REGISTRY, "tab": "Sheet1",
                              "headers": ["PE_ACCOUNT_ID"],
@@ -133,7 +133,7 @@ class ConnectorHandoffTests(unittest.TestCase):
             envelope = connector_fixture(root)
             video, narration = root / "source.mp4", root / "narration.wav"
             subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
-                            "-i", "color=c=blue:s=96x160:r=30", "-t", "1", "-c:v", "libx264",
+                            "-i", "color=c=blue:s=96x160:r=30", "-t", "5", "-c:v", "libx264",
                             "-pix_fmt", "yuv420p", str(video)], check=True, timeout=30)
             subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
                             "-i", "anullsrc=r=48000:cl=mono", "-t", "24.672", "-c:a", "pcm_s16le",
@@ -155,7 +155,39 @@ class ConnectorHandoffTests(unittest.TestCase):
             self.assertEqual(result["state"], "READY")
             self.assertEqual(len(result["sources"]), 6)
             self.assertEqual({item["trim_in_frame"] for item in result["sources"].values()}, {0})
+            self.assertTrue(all(item["trim_out_frame"] > item["trim_in_frame"]
+                                for item in result["sources"].values()))
             self.assertEqual(result["narration_path"], str(narration.resolve()))
+
+    def test_missing_explicit_trim_keeps_skill02_binding_incomplete(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            envelope = connector_fixture(root)
+            video, narration = root / "source.mp4", root / "narration.wav"
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                            "-i", "color=c=blue:s=96x160:r=30", "-t", "5", "-c:v", "libx264",
+                            "-pix_fmt", "yuv420p", str(video)], check=True, timeout=30)
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                            "-i", "anullsrc=r=48000:cl=mono", "-t", "24.672", "-c:a", "pcm_s16le",
+                            str(narration)], check=True, timeout=30)
+            decision = envelope["skill02_input"]["decision"]
+            for item in decision["identity"]["source_inputs"]:
+                if item["kind"] == "source_shot":
+                    item["sha256"] = hashlib.sha256(video.read_bytes()).hexdigest()
+                elif item["kind"] == "narration":
+                    item["sha256"] = hashlib.sha256(narration.read_bytes()).hexdigest()
+            for index, binding in enumerate(envelope["skill02_input"]["source_bindings"]):
+                if "video" in binding["drive_file_id"]:
+                    binding["local_path"] = str(video)
+                    if index != 0:
+                        binding["trim_in_frame"] = 0
+                else:
+                    binding["local_path"] = str(narration)
+            result = normalize(envelope, root)["skill02_input_binding"]
+            self.assertNotEqual(result["state"], "READY")
+            self.assertIsNone(result["sources"])
+            self.assertTrue(any(requirement.startswith("trim_in_frame:")
+                                for requirement in result["missing_requirements"]))
 
     def test_content_type_maps_to_content_name_for_all_style_account_records(self):
         with tempfile.TemporaryDirectory() as temp:

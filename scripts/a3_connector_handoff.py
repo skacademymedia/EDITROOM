@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from datetime import datetime
@@ -145,6 +146,12 @@ def build_skill02_input_binding(decision, source_bindings, verified_drive_ids_by
     if set(refs) != {item["reference"] for item in needed}:
         raise ValueError("Skill 02 source bindings do not match the decision's media references")
     shot_by_ref = {shot["source_ref"]: shot for shot in decision["shots"]}
+    def frame_at(seconds):
+        return math.floor(seconds * 30 + 0.5)
+    shot_bounds = [frame_at(shot["start_s"]) for shot in decision["shots"]]
+    shot_bounds.append(math.ceil(decision["narration"]["duration_s"] * 30 - 1e-8))
+    shot_frames = {shot["shot_id"]: shot_bounds[index + 1] - shot_bounds[index]
+                   for index, shot in enumerate(decision["shots"])}
     mapped = {}
     sources = {}
     missing = []
@@ -177,12 +184,18 @@ def build_skill02_input_binding(decision, source_bindings, verified_drive_ids_by
                 raise ValueError("trim_in_frame must be an explicit nonnegative integer")
             if trim is None:
                 missing.append(f"trim_in_frame:{reference}")
-            entry["shot_id"] = next((shot_id for shot_id, shot in shot_by_ref.items()
-                                     if shot["source_ref"] == reference), None)
+            entry["shot_id"] = shot_by_ref.get(reference, {}).get("shot_id")
             if entry["shot_id"] is None:
                 raise ValueError("Decision source reference is not used by an approved shot")
+            if trim is not None:
+                trim_out = trim + shot_frames[entry["shot_id"]]
+                entry["trim_out_frame"] = trim_out
+                if path is not None and trim_out / 30 > probe["duration_seconds"] + 0.0005:
+                    raise ValueError("Selected trim exceeds the actual local source duration")
             if path is not None and trim is not None:
-                sources[entry["shot_id"]] = {"path": entry["local_path"], "trim_in_frame": trim}
+                sources[entry["shot_id"]] = {"path": entry["local_path"],
+                                              "trim_in_frame": trim,
+                                              "trim_out_frame": entry["trim_out_frame"]}
         else:
             if path is not None:
                 entry["narration_path"] = entry.pop("local_path")

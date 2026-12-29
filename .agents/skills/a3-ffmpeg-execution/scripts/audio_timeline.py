@@ -45,7 +45,7 @@ def overlap_accounting(lengths, overlaps):
         raise ValueError("Invalid transition overlap")
     return sum(lengths)-sum(overlaps)
 
-def compile_timeline(decision, narration, *, trim_in_frames=None):
+def compile_timeline(decision, narration, *, trim_in_frames):
     validate_editorial(decision)
     shots = decision["shots"]
     # Round absolute boundaries once. The final ceiling preserves the complete audio.
@@ -56,7 +56,9 @@ def compile_timeline(decision, narration, *, trim_in_frames=None):
     if abs(decision["narration"]["duration_s"]-narration["duration_s"]) > 0.05:
         raise ValueError("Narration timing conflict")
     out = []
-    trims = trim_in_frames or {}
+    if not isinstance(trim_in_frames, dict) or set(trim_in_frames) != {s["shot_id"] for s in shots}:
+        raise ValueError("Explicit trim-in frame binding is required for every editorial shot")
+    trims = trim_in_frames
     for i,s in enumerate(shots):
         a,b = bounds[i:i+2]
         if i and abs(a/FPS-s["start_s"]) > 0.5/FPS+1e-6:
@@ -66,6 +68,7 @@ def compile_timeline(decision, narration, *, trim_in_frames=None):
             raise ValueError("Invalid source trim")
         if (trim+b-a)/FPS > s["source_duration_s"]+0.0005:
             raise ValueError("Source duration cannot cover " + s["shot_id"])
+        trim_out = trim + (b-a)
         moves = []
         for c in sorted((x for x in decision["camera"] if x["shot_id"]==s["shot_id"]),
                         key=lambda x:(x["start_s"],x["end_s"])):
@@ -82,7 +85,8 @@ def compile_timeline(decision, narration, *, trim_in_frames=None):
             raise ValueError("Movement needs an approved focal point")
         out.append({"shot_id":s["shot_id"],"source_ref":s["source_ref"],
                     "start_frame":a,"end_frame":b,"frame_count":b-a,
-                    "trim_in_frame":trim,"anchor":anchor,"motions":moves})
+                    "trim_in_frame":trim,"trim_out_frame":trim_out,
+                    "anchor":anchor,"motions":moves})
     total = overlap_accounting([s["frame_count"] for s in out],[0]*(len(out)-1))
     if total != bounds[-1] or not 0 < total <= 900:
         raise ValueError("Timeline exceeds worker duration or has drift")
