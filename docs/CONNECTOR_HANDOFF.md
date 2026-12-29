@@ -19,6 +19,8 @@ Run the handoff after the agent has created the JSON snapshot and Skill 02 evide
 
 The output is `a3-skill03-connector-context/v1` and `PLAN_ONLY`. It validates the 4 style identities, 4 live account IDs, 16 account/style records, IST working-day allocation, Sunday exclusion, existing-record duplicate keys, preservation, and missing-record reconciliation. It executes zero connector operations. An agent must use the authorized connector for any later reads/writes; a separate exact-scope owner authorization remains required before production delivery. Reconciliation uses a new connector snapshot and the same content/offer/style/account identity, so uncertain operations are inspected before retry.
 
+When the envelope includes a validated Skill 01 decision and explicit `source_bindings` under `skill02_input`, the adapter now emits `skill02_input_binding`. It verifies that the decision's style exists in the CCE snapshot and every decision reference maps to a Drive file ID in that style's verified source set. Local file paths and `trim_in_frame` are accepted only as explicit bindings; local paths are FFprobe-checked and hashed against the decision. If those facts are missing, the binding remains `NEEDS_LOCAL_MEDIA_OR_TRIM_BINDING`, with no executable `sources` map. The decision and its DRAFT/BLOCKED/READY state are preserved.
+
 The legacy `a3_delivery_cli.py` and `a3_cloud_readiness.py` entrypoints now fail closed. They do not read the shared Google OAuth bindings. Existing Skill 03 package code and rules are preserved, but those credential-based wrappers are not used by this handoff.
 
 ## Local media transfer
@@ -33,6 +35,10 @@ Probe the materialized files:
 ```
 
 The probe requires an actual regular local file and reports byte size, SHA-256, FFprobe streams and duration. It rejects URIs and missing paths. No actual Drive media bytes were available in this task, so real source video/narration materialization remains pending.
+
+## Automatic transfer capability
+
+The workspace's `download_file` capability can automatically copy a Sediment attachment into the execution workspace when given its `file_...` attachment ID. It does not accept Google Drive file IDs, Drive metadata, or signed URLs. This task has no native Google Drive connector/download tool, so automatic Drive-to-workspace byte transfer is unavailable here. The supported owner path is to download through the authorized Google Drive connector and attach the resulting video and narration files to the task; the agent can then use `download_file` on those attachments and run the media probe.
 
 ## OAuth incident
 

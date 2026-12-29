@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -24,6 +24,9 @@ from input_identity import STYLES
 from registry_records import HEADERS, build_records, mapped_rows, missing_records, source_records
 from scheduling import TIMES, allocate, ist_date, target_date
 from seo_metadata import document_id, extract
+sys.path.insert(0, str(ROOT / ".agents/skills/a3-editorial-intelligence/scripts"))
+from validate_decision import validate as validate_editorial_decision
+from a3_media_probe import materialize_probe
 
 SCHEMA = "a3-agent-google-handoff/v1"
 FOLDER_MIME = "application/vnd.google-apps.folder"
@@ -95,6 +98,114 @@ def drive_file_id(value, label):
     return found
 
 
+def normalized_timezone(value):
+    value = text(value, "destination timezone")
+    aliases = {"Asia/Calcutta": "Asia/Kolkata"}
+    canonical = aliases.get(value, value)
+    if canonical != "Asia/Kolkata":
+        raise ValueError("Destination connector timezone is not the approved Asia/Kolkata zone")
+    return canonical
+
+
+def build_skill02_input_binding(decision, source_bindings, verified_drive_ids_by_style, identity):
+    """Bind an approved Skill 01 decision to source-snapshot file identities.
+
+    Local paths and trim offsets are emitted only when supplied and verified.
+    Drive IDs alone never become local paths or an executable Skill 02 map.
+    """
+    if not isinstance(decision, dict):
+        raise ValueError("Skill 02 input needs an explicit Skill 01 decision")
+    problems = validate_editorial_decision(decision)
+    if problems:
+        raise ValueError("Skill 02 input editorial decision failed package validation")
+    decision_identity = decision["identity"]
+    if decision_identity.get("content_id") != identity["content_id"]:
+        raise ValueError("Skill 01 decision content identity differs from the verified source snapshot")
+    if decision_identity.get("style_id") is None:
+        raise ValueError("Skill 01 decision has no style identity")
+    verified_sources = verified_drive_ids_by_style.get(decision_identity["style_id"])
+    if not verified_sources:
+        raise ValueError("Skill 01 style identity is missing from the verified CCE source snapshot")
+    if not isinstance(source_bindings, list):
+        raise ValueError("Skill 02 source bindings must be an explicit list")
+    refs = {}
+    for item in source_bindings:
+        if not isinstance(item, dict):
+            raise ValueError("Skill 02 source binding entry is invalid")
+        reference = text(item.get("decision_reference"), "decision source reference")
+        drive_file_id(item.get("drive_file_id"), "source Drive file ID")
+        if reference in refs:
+            raise ValueError("Skill 02 source binding is duplicate")
+        refs[reference] = item
+
+    decision_sources = decision_identity["source_inputs"]
+    needed = [item for item in decision_sources if item["kind"] in ("source_shot", "narration")]
+    if len([item for item in needed if item["kind"] == "narration"]) != 1:
+        raise ValueError("Skill 02 input requires exactly one narration source reference")
+    if set(refs) != {item["reference"] for item in needed}:
+        raise ValueError("Skill 02 source bindings do not match the decision's media references")
+    shot_by_ref = {shot["source_ref"]: shot for shot in decision["shots"]}
+    mapped = {}
+    sources = {}
+    missing = []
+    for source in needed:
+        reference = source["reference"]
+        item = refs.get(reference)
+        if item is None:
+            raise ValueError("Skill 02 source reference is not mapped to verified connector evidence")
+        file_id = drive_file_id(item.get("drive_file_id"), "source Drive file ID")
+        source_kind = "video" if source["kind"] == "source_shot" else "narration"
+        if file_id not in verified_sources[source_kind]:
+            raise ValueError("Skill 02 source binding is absent from the verified source snapshot or has the wrong media kind")
+        path = item.get("local_path")
+        trim = item.get("trim_in_frame")
+        entry = {"decision_reference": reference, "drive_file_id": file_id}
+        expected_hash = source.get("sha256")
+        kind = source_kind
+        if path is not None:
+            probe = materialize_probe(Path(text(path, "local media path")), kind)
+            if expected_hash and probe["sha256"] != expected_hash:
+                raise ValueError("Local media hash does not match the approved Skill 01 source identity")
+            if kind == "narration" and abs(probe["duration_seconds"] - decision["narration"]["duration_s"]) > 0.05:
+                raise ValueError("Local narration duration does not match the approved Skill 01 decision")
+            entry.update({"local_path": probe["local_path"], "sha256": probe["sha256"],
+                          "size_bytes": probe["size_bytes"], "duration_seconds": probe["duration_seconds"]})
+        else:
+            missing.append(f"{kind}_local_path:{reference}")
+        if source["kind"] == "source_shot":
+            if trim is not None and (isinstance(trim, bool) or not isinstance(trim, int) or trim < 0):
+                raise ValueError("trim_in_frame must be an explicit nonnegative integer")
+            if trim is None:
+                missing.append(f"trim_in_frame:{reference}")
+            entry["shot_id"] = next((shot_id for shot_id, shot in shot_by_ref.items()
+                                     if shot["source_ref"] == reference), None)
+            if entry["shot_id"] is None:
+                raise ValueError("Decision source reference is not used by an approved shot")
+            if path is not None and trim is not None:
+                sources[entry["shot_id"]] = {"path": entry["local_path"], "trim_in_frame": trim}
+        else:
+            if path is not None:
+                entry["narration_path"] = entry.pop("local_path")
+        mapped[reference] = entry
+
+    narration_reference = next(source["reference"] for source in needed if source["kind"] == "narration")
+    narration = mapped[narration_reference]
+    ready = not missing and len(sources) == 6 and bool(narration.get("narration_path"))
+    return {
+        "schema_version": "a3-skill02-source-binding/v1",
+        "state": "READY" if ready else "NEEDS_LOCAL_MEDIA_OR_TRIM_BINDING",
+        "content_id": identity["content_id"],
+        "offer_id": identity["offer_id"],
+        "content_type": identity["content_type"],
+        "style_id": decision_identity["style_id"],
+        "decision": decision,
+        "source_references": mapped,
+        "sources": sources if ready else None,
+        "narration_path": narration.get("narration_path"),
+        "missing_requirements": missing,
+    }
+
+
 def normalize(envelope: dict, receipt_root: Path) -> dict:
     if not isinstance(envelope, dict) or envelope.get("schema_version") != SCHEMA:
         raise ValueError("Unsupported connector handoff schema")
@@ -129,7 +240,9 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
     script = source_records(media_rows, script_rows, identity)
     source_assets = []
     for row in sorted(media_rows, key=lambda item: item["STYLE_ID"]):
-        if row.get("CONTENT_ID") != identity["content_id"]:
+        if any(row.get(row_key) != identity[identity_key] for identity_key, row_key in (
+            ("content_id", "CONTENT_ID"), ("offer_id", "OFFER_ID"), ("content_type", "CONTENT_TYPE")
+        )):
             continue
         videos = []
         for header, value in row.items():
@@ -170,12 +283,57 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
         raise ValueError("Posting account is missing or duplicated in the connector Account Registry")
 
     destination = envelope.get("destination")
-    if not isinstance(destination, dict) or (destination.get("spreadsheet_id"), destination.get("tab"), destination.get("time_zone")) != (DEST, "Sheet1", "Asia/Kolkata"):
-        raise ValueError("Destination connector source identity or timezone is invalid")
+    if not isinstance(destination, dict) or (destination.get("spreadsheet_id"), destination.get("tab")) != (DEST, "Sheet1"):
+        raise ValueError("Destination connector source identity is invalid")
+    destination_timezone_value = destination.get("time_zone", destination.get("timeZone"))
+    properties = destination.get("properties")
+    if destination_timezone_value is None and isinstance(properties, dict):
+        destination_timezone_value = properties.get("timeZone")
+    destination_timezone = normalized_timezone(destination_timezone_value)
     existing_rows = selected_rows(destination, HEADERS, "Content Registry")
     folder = envelope.get("output_folder")
-    if not isinstance(folder, dict) or (folder.get("id"), folder.get("mime_type"), folder.get("trashed")) != (FOLDER, FOLDER_MIME, False):
+    if not isinstance(folder, dict) or (
+        folder.get("id"), folder.get("mime_type", folder.get("mimeType"))
+    ) != (FOLDER, FOLDER_MIME):
         raise ValueError("Approved output folder connector metadata is invalid")
+    trashed = folder.get("trashed")
+    if trashed is not None and not isinstance(trashed, bool):
+        raise ValueError("Output folder trashed metadata must be boolean or unknown")
+    if trashed is True:
+        raise ValueError("Approved output folder is trashed")
+    capabilities = folder.get("capabilities")
+    if capabilities is not None and not isinstance(capabilities, dict):
+        raise ValueError("Output folder capabilities metadata is invalid")
+    can_add_children = folder.get("can_add_children")
+    if "can_add_children" not in folder and isinstance(capabilities, dict):
+        can_add_children = capabilities.get("canAddChildren")
+    if can_add_children is not None and not isinstance(can_add_children, bool):
+        raise ValueError("Output folder permission state must be boolean or unknown")
+
+    verified_drive_ids_by_style = {}
+    for asset in source_assets:
+        verified = verified_drive_ids_by_style.setdefault(asset["style_id"], {"video": set(), "narration": set()})
+        verified["narration"].add(asset["narration_file_id"])
+        verified["video"].update(video["drive_file_id"] for video in asset["video_refs"])
+    skill02_input = envelope.get("skill02_input")
+    if skill02_input is None:
+        skill02_binding = {
+            "schema_version": "a3-skill02-source-binding/v1",
+            "state": "NEEDS_EDITORIAL_DECISION_AND_SOURCE_BINDINGS",
+            "content_id": identity["content_id"],
+            "offer_id": identity["offer_id"],
+            "content_type": identity["content_type"],
+            "decision": None,
+            "sources": None,
+            "narration_path": None,
+        }
+    elif not isinstance(skill02_input, dict):
+        raise ValueError("Skill 02 input binding must be an object")
+    else:
+        skill02_binding = build_skill02_input_binding(
+            skill02_input.get("decision"), skill02_input.get("source_bindings"),
+            verified_drive_ids_by_style, identity,
+        )
 
     config = {
         "schema_version": "a3-content-delivery-config/v1",
@@ -184,7 +342,7 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
         "cse_id": CSE, "cse_tab": "Sheet1",
         "destination_id": DEST, "destination_tab": "Sheet1",
         "folder_id": FOLDER, "account_registry_id": ACCOUNT_REGISTRY,
-        "account_registry_tab": "Sheet1", "timezone": "Asia/Kolkata",
+        "account_registry_tab": "Sheet1", "timezone": destination_timezone,
         "style_times": TIMES, "max_per_account_per_day": 4,
         "accounts": accounts,
     }
@@ -204,12 +362,15 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
             "cce": {key: cce[key] for key in ("spreadsheet_id", "tab", "sheet_id")},
             "cse": {key: cse[key] for key in ("spreadsheet_id", "tab", "sheet_id")},
             "account_registry": {key: accounts_table[key] for key in ("spreadsheet_id", "tab")},
-            "destination": {key: destination[key] for key in ("spreadsheet_id", "tab", "time_zone")},
+            "destination": {"spreadsheet_id": destination["spreadsheet_id"], "tab": destination["tab"],
+                            "time_zone": destination_timezone},
             "seo_document": {"document_id": seo_id, "revision": seo_revision, "text_sha256": seo_hash},
             "source_assets": source_assets,
-            "output_folder_id": FOLDER,
+            "output_folder": {"id": FOLDER, "mime_type": FOLDER_MIME,
+                              "trashed": trashed, "can_add_children": can_add_children},
         },
         "delivery_input": delivery_input,
+        "skill02_input_binding": skill02_binding,
         "identity": {**identity, "content_name": identity["content_type"]},
         "posting_accounts": accounts,
         "plan": {
