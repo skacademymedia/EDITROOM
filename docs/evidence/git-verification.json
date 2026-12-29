@@ -1,16 +1,17 @@
 {
   "repository": "skacademymedia/EDITROOM",
   "branch": "main",
-  "local_commit": "04c01b1dd4d4bd160453979d9e69ce9077fb6589",
-  "remote_commit": "04c01b1dd4d4bd160453979d9e69ce9077fb6589",
+  "implementation_commit": "4326e3652e72099408c938726fd86d2251a7bc88",
+  "local_commit_at_verification": "4326e3652e72099408c938726fd86d2251a7bc88",
+  "remote_commit_at_verification": "4326e3652e72099408c938726fd86d2251a7bc88",
   "verification_commands": [
-    "git fetch origin main",
+    "git fetch origin main:refs/remotes/origin/main",
     "git rev-parse HEAD",
     "git rev-parse origin/main",
     "git ls-remote origin refs/heads/main"
   ],
   "push_result": "PASS",
-  "remote_files_verified_at_commit": [
+  "remote_files_verified_at_implementation_commit": [
     ".agents/skills/a3-editorial-intelligence/SKILL.md",
     ".agents/skills/a3-ffmpeg-execution/SKILL.md",
     ".agents/skills/a3-content-registry-delivery/SKILL.md",
