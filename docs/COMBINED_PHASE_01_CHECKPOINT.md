@@ -16,7 +16,7 @@
 | Secret-safe logging and repository checks | PASS | Entry-point redaction/fail-closed tests pass; `compileall`, `pip check`, and `git diff --check` pass. Incident remediation remains separate and open. |
 | Previous OAuth exposure remediated | FAIL | Confirmed incident remains unresolved; coordinated owner security action required. |
 | Remote implementation persistence | PASS | `git push origin main` succeeded; `git ls-remote origin refs/heads/main` returned `4326e3652e72099408c938726fd86d2251a7bc88`. |
-| Restricted Cloud configuration published | PENDING | Restricted configuration draft saved; published spec 49 still reports unrestricted egress. |
+| Restricted Cloud configuration published | PENDING | Restricted configuration draft saved; published spec 52 still reports unrestricted egress. |
 | Fresh task verified | PENDING | No separate task has been created from a published restricted configuration. |
 | Production boundaries | PASS | render 0, Drive upload 0, registry write 0, schedule not activated. |
 

@@ -31,7 +31,7 @@ No current authenticated Google read or worker authentication request was made d
 
 ## Cloud state
 
-Cloud spec 49 is published and still unrestricted. A restricted-egress configuration draft has been saved with the worker, required Google API, and pinned package-host domains. The draft is not published. A separate fresh task has not been verified. The exact owner action is to review and publish the saved EDITROOM draft in Cloud environment settings, then start a fresh task from that published revision.
+Cloud spec 52 is published and still unrestricted. A restricted-egress configuration draft has been saved with the worker, required Google API, and pinned package-host domains. The draft is not published. A separate fresh task has not been verified. The exact owner action is to review and publish the saved EDITROOM draft in Cloud environment settings, then start a fresh task from that published revision.
 
 ## Production counts
 
