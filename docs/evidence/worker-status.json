@@ -22,6 +22,14 @@
   "worker_image_identity_exposed": false,
   "ffmpeg_or_libass_versions_exposed": false,
   "libass_font_selection_evidence_exposed": false,
+  "rechecked_in_current_task_from_spec_61": {
+    "public_health_http": 200,
+    "anonymous_status_http": 401,
+    "authenticated_status_http": 200,
+    "service_identity": "a3-cce-edit-room",
+    "image_identity_exposed": false,
+    "font_selection_exposed": false
+  },
   "production_job_submissions": 0,
   "worker_token_or_authorization_header_recorded": false
 }

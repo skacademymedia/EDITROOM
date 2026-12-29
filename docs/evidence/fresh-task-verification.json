@@ -1,22 +1,40 @@
 {
-  "status": "PENDING_RESTRICTED_PUBLICATION",
+  "status": "CURRENT_TASK_STARTUP_PASS_RESTRICTED_EGRESS_PENDING",
   "current_runtime": {
     "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
     "connectivity": "connected",
     "observations_current": true,
-    "observed_spec_revision": "58",
-    "source_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33c0fdea8c819f81288222f6255715",
-    "latest_published_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33c0fdea8c819f81288222f6255715",
+    "observed_spec_revision": "61",
+    "source_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d353bcc0819f8f0041b7c08c58d5",
+    "latest_published_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d353bcc0819f8f0041b7c08c58d5",
     "published_network_policy": "unrestricted",
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "commit_at_last_remote_check": "dc4c5f09f1cb2a40eb191ff02ece2c607446a839"
+    "commit_at_remote_check": "e7fd79493679a6f626dce7eb7f2e684e2962f85d",
+    "start_skill_checks": {
+      "skill01_reference_validation": "PASS",
+      "skill02_editorial_validation": "PASS",
+      "six_clip_synthetic_preparation": "PASS",
+      "skill03_schema_and_synthetic_qualification": "PASS",
+      "skill03_tests": {"passed": 65, "failed": 0},
+      "repository_tests": {"passed": 30, "failed": 0},
+      "compileall": "PASS",
+      "pip_check": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "worker_read_only_checks": {
+      "health_http": 200,
+      "anonymous_status_http": 401,
+      "authenticated_status_http": 200,
+      "service_identity": "a3-cce-edit-room",
+      "worker_jobs_submitted": 0
+    }
   },
   "restricted_configuration": {
     "status": "SAVED_DRAFT_NOT_PUBLISHED",
-    "draft_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgdraft_8e2a910f6fb8819f9703cc9b44a94553",
+    "draft_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgdraft_2861a2235054819faf87b72556f37e18",
     "draft_revision": 2,
-    "base_version_id": "cecfgver_6b33c0fdea8c819f81288222f6255715",
+    "base_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d353bcc0819f8f0041b7c08c58d5",
     "policy": "restricted",
     "allowed_domains": [
       "ffmpeg.skartsacademy.com",
@@ -30,8 +48,11 @@
       "files.pythonhosted.org"
     ],
     "requires_publish": true,
-    "required_owner_action": "Review the saved EDITROOM draft in Settings -> Codex Cloud -> Environments and choose Save for future chats; start a fresh task afterward."
+    "required_owner_action": "Review the current EDITROOM draft in Settings -> Codex Cloud -> Environments and choose Save for future chats; then start a task to verify restricted egress."
   },
-  "fresh_restricted_task_verified": false,
-  "historical_evidence_note": "The current task runtime is running and its runtime checks are recorded separately. Because published egress remains unrestricted, this is not evidence of a fresh task from a restricted published configuration."
+  "current_task_matches_latest_published_version": true,
+  "restricted_egress_enforced": false,
+  "live_google_connector_available": false,
+  "authorized_source_media_attached": false,
+  "historical_evidence_note": "This task started from the latest published version and its setup checks passed, but that version still enforces unrestricted egress. It does not qualify the requested restricted environment."
 }

@@ -4,6 +4,8 @@
   "cycle_start_local_head": "dc4c5f09f1cb2a40eb191ff02ece2c607446a839",
   "cycle_start_origin_main": "dc4c5f09f1cb2a40eb191ff02ece2c607446a839",
   "cycle_start_github_main": "dc4c5f09f1cb2a40eb191ff02ece2c607446a839",
+  "correction_commit": "e7fd79493679a6f626dce7eb7f2e684e2962f85d",
+  "correction_commit_reachable_from_main": true,
   "corrected_commit_4326e365_reachable": true,
   "validated_commit_9cb24a7767_reachable": true,
   "initial_root_28f12b856e7b_reachable": true,
@@ -24,5 +26,10 @@
   ],
   "force_push": false,
   "skmedia_modified": false,
-  "correction_commit_from_current_cycle": "recorded by final Git verification after push"
+  "post_correction_remote_check": {
+    "local_head": "e7fd79493679a6f626dce7eb7f2e684e2962f85d",
+    "origin_main": "e7fd79493679a6f626dce7eb7f2e684e2962f85d",
+    "github_main": "e7fd79493679a6f626dce7eb7f2e684e2962f85d"
+  },
+  "later_documentation_refresh": "A documentation-only update may follow the recorded correction; the final remote tip is returned in the task report."
 }

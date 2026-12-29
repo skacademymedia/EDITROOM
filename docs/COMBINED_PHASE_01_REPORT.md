@@ -24,7 +24,7 @@ The confirmed shared OAuth exposure remains OPEN. No shared Google OAuth variabl
 
 ## Cloud and media handoff
 
-Current runtime is connected and running on published spec revision 58, published configuration version `cecfgver_6b33c0fdea8c819f81288222f6255715`, with unrestricted egress enforced. A restricted draft (revision 2, based on that published version) is saved with worker, Google API and pinned package hosts. Saving the draft does not publish it or change this runtime. Owner must review it in **Settings -> Codex Cloud -> Environments -> EDITROOM** and choose **Save for future chats**, then start a fresh task and verify restricted egress.
+The current task is connected and running on published spec revision 61, configuration version `cecfgver_6b33d353bcc0819f8f0041b7c08c58d5`. The current task matches the latest published version and its saved startup checks pass, including both regression suites and worker status. However, this published version still enforces unrestricted egress. A new restricted draft (revision 2, based on this version) is saved with worker, Google API and pinned package hosts. Saving the draft does not publish it or change this runtime. Owner must review it in **Settings -> Codex Cloud -> Environments -> EDITROOM** and choose **Save for future chats**, then start a task and verify restricted egress.
 
 Previously supplied test results say `S1_S1.mp4` (Drive ID `1w1x03E6nBhC_FuvnPaZEfMitDblhJhti`) was H.264 720x1280 with AAC and about 5.034667 seconds, and `OFFER_001_IDENTIFICATION.mp3` (Drive ID `17THMQmdE9P08PWtXcfjE3TYABvSeSBWW`) was mono MP3 and about 24.672 seconds; local sizes and SHA-256 matched Drive metadata in that earlier test. These remain historical observations, not a current probe, and the exact size/hash values were not supplied here. The full attachment checklist is in `docs/evidence/media-handoff.json`.
 
@@ -45,7 +45,7 @@ Historical evidence once observed the output folder as readable with `can_add_ch
 
 ## Owner action checklist
 
-1. Publish the saved restricted EDITROOM configuration using **Settings -> Codex Cloud -> Environments -> EDITROOM -> review draft -> Save for future chats**. Start a fresh task and verify the repository, startup, bindings and enforced allowlist.
+1. Publish the current saved restricted EDITROOM draft using **Settings -> Codex Cloud -> Environments -> EDITROOM -> review draft -> Save for future chats**. Start a task and verify the repository, startup, bindings and enforced allowlist.
 2. Use the authorized connector for a current read-only CCE/CSE/Account Registry/Content Registry/Docs/folder snapshot. Supply a sanitized structured handoff. This is required to classify the actual 16 existing records and identify the exact six clips per style and any approved shared narration.
 3. Attach actual bytes for the union of source files needed by the test/pilot. The known handoff list has one video ID and one narration ID; do not re-download duplicates once the current snapshot establishes exact IDs and reuse. Attach files as bytes under `/workspace/attachments/` for `scripts/a3_media_probe.py`; links and Drive references are insufficient.
 4. Coordinate incident response for the confirmed OAuth exposure, including owner-led exposure review and any required revocation/rotation and audit. Keep the incident open until evidenced.
