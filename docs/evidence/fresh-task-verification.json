@@ -36,29 +36,18 @@
       "worker_jobs_submitted": 0
     }
   },
-  "restricted_configuration": {
-    "status": "SAVED_DRAFT_NOT_PUBLISHED",
-    "draft_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgdraft_5153a31e08dc819f9484d45484d8448c",
-    "draft_revision": 6,
-    "base_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d5086724819fbfb4f6ed34fffc1c",
-    "policy": "restricted",
-    "allowed_domains": [
-      "ffmpeg.skartsacademy.com",
-      "sheets.googleapis.com",
-      "drive.googleapis.com",
-      "docs.googleapis.com",
-      "oauth2.googleapis.com",
-      "www.googleapis.com",
-      "upload.googleapis.com",
-      "pypi.org",
-      "files.pythonhosted.org"
-    ],
-    "requires_publish": true,
-    "required_owner_action": "Review the current EDITROOM draft in Settings -> Codex Cloud -> Environments and choose Save for future chats; then start a task to verify restricted egress."
-  },
   "current_task_matches_latest_published_version": true,
   "restricted_egress_enforced": false,
   "live_google_connector_available": false,
   "authorized_source_media_attached": false,
-  "historical_evidence_note": "This task matches the latest published version and its setup checks passed, but that version still enforces unrestricted egress. It does not qualify the requested restricted environment."
+  "historical_evidence_note": "The current task matches the latest published version. Unrestricted egress is user-authorized for Edit Room v1; restrict egress when moving to v2.",
+  "saved_configuration_draft": {
+    "status": "SAVED_DRAFT_NOT_PUBLISHED_ALIGNS_WITH_V1_NETWORK_AUTHORIZATION",
+    "draft_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgdraft_5153a31e08dc819f9484d45484d8448c",
+    "draft_revision": 7,
+    "base_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d5086724819fbfb4f6ed34fffc1c",
+    "policy": "unrestricted",
+    "requires_publish": true,
+    "required_owner_action": "No v1 egress action: the latest published configuration already enforces the user-authorized unrestricted mode. The saved draft is not published; review it only if its other settings are intended to replace the published configuration."
+  }
 }

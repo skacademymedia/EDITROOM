@@ -13,7 +13,7 @@
 | Worker authentication | PASS | `/health` 200, anonymous `/v1/status` 401, authenticated `/v1/status` 200; service `a3-cce-edit-room`; read-only only. |
 | Worker font attestation | PENDING | Status does not expose worker image or selected font evidence; exact operator evidence is specified in report and Skill 02 worker contract. |
 | Output folder permission | UNKNOWN CURRENT | Historical snapshot reported `can_add_children=true`; current permission not verified. |
-| Cloud restricted publication | PENDING | Current task startup checks pass on the latest published configuration, but published egress is still unrestricted. Restricted draft revision 6 is saved against the latest published version and not published. |
+| Cloud network policy | PASS FOR V1 | Current task startup checks pass on the latest published configuration. Unrestricted egress is explicitly authorized for v1; draft revision 7 also keeps unrestricted networking. Restrict before v2. |
 | OAuth incident | OPEN | Confirmed exposure remains under coordinated owner remediation. No shared OAuth variable read or changed. |
 | Production boundaries | PASS | render 0, worker jobs 0, Drive uploads 0, registry writes 0, schedule not activated. |
 
@@ -34,7 +34,7 @@ git diff --check -> PASS after final edits
 
 ## Next owner actions
 
-1. Review and publish restricted draft revision 6 in **Settings -> Codex Cloud -> Environments -> EDITROOM -> Save for future chats**, then verify restricted egress in a task.
+1. Before v2, set and publish the restricted network allowlist, then verify enforced egress in a fresh task.
 2. Use the authorized Google connector for a bounded read-only source and existing-record snapshot, including Account Registry, Docs and output-folder metadata. Export sanitized handoff JSON to this task; do not include credentials or signed URLs.
 3. Attach the current union of unique source video and narration files as local bytes; exact IDs beyond the two listed in the media manifest are not verified from the current snapshot.
 4. Complete coordinated owner remediation for the confirmed OAuth exposure.
