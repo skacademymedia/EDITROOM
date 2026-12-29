@@ -1,0 +1,49 @@
+{
+  "finding": "Historical allocation before the current completion target was rejected as if it were a new allocation; subsequent strict record comparison rejected historical posting-time differences.",
+  "affected_code_paths": [
+    ".agents/skills/a3-content-registry-delivery/scripts/scheduling.py:allocate",
+    ".agents/skills/a3-content-registry-delivery/scripts/registry_records.py:missing_records"
+  ],
+  "correction": {
+    "existing_matching_allocation": "pins reconciliation to its original date, even before the current target",
+    "historical_or_consumed_posting_time_difference": "preserved and reported in discrepancies; never rewritten",
+    "stale_journal_pin_without_matching_rows": "rejected",
+    "active_posting_time_difference": "rejected for owner review",
+    "split_dates_duplicate_keys_and_occupied_capacity": "remain blocking",
+    "new_allocation_style_times_ist": {
+      "STYLE_01": "09:00",
+      "STYLE_02": "12:00",
+      "STYLE_03": "15:00",
+      "STYLE_04": "18:00"
+    }
+  },
+  "synthetic_regression_fixture": {
+    "content_id": "SYNTHETIC_CONTENT",
+    "offer_id": "SYNTHETIC_OFFER",
+    "accounts": 4,
+    "styles": 4,
+    "historical_date": "2027-01-04",
+    "existing_style_times": ["09:00", "13:00", "17:00", "21:00"],
+    "records_preserved": 16,
+    "historical_time_discrepancies_reported": 12,
+    "missing_records": 0,
+    "production_reads_or_writes": 0
+  },
+  "live_classification": {
+    "status": "PENDING_CONNECTOR",
+    "reported_record_count": 16,
+    "reported_times": ["09:00", "13:00", "17:00", "21:00"],
+    "content_offer_style_account_date_status_consumed_fields": "not available from current live connector",
+    "production_rows_modified": false
+  },
+  "regression_tests": [
+    "test_historical_0900_1300_1700_2100_set_is_preserved",
+    "test_existing_historical_allocation_remains_pinned",
+    "test_stale_journal_pin_without_matching_records_rejected",
+    "test_existing_group_capacity_is_not_overbooked",
+    "test_active_allocation_time_mismatch_requires_review",
+    "test_consumed_time_mismatch_is_preserved",
+    "test_historical_0900_1300_1700_2100_set_is_preserved_in_plan",
+    "test_existing_record_with_unknown_style_or_account_is_rejected"
+  ]
+}

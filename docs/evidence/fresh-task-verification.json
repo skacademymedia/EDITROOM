@@ -1,21 +1,22 @@
 {
-  "status": "PENDING",
-  "reason": "The current managed Cloud instance is connected and running at spec revision 55, but it still enforces unrestricted egress. The saved restricted policy is a draft and has not been published. This instance does not establish a fresh task from the restricted configuration.",
+  "status": "PENDING_RESTRICTED_PUBLICATION",
   "current_runtime": {
     "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
     "connectivity": "connected",
-    "observed_spec_revision": "55",
-    "source_config_version_id": "cecfgver_6b332b0d0104819f95983e2732ce57bf",
-    "latest_published_config_version_id": "cecfgver_6b332b0d0104819f95983e2732ce57bf",
+    "observations_current": true,
+    "observed_spec_revision": "58",
+    "source_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33c0fdea8c819f81288222f6255715",
+    "latest_published_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33c0fdea8c819f81288222f6255715",
     "published_network_policy": "unrestricted",
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "commit_at_last_git_check": "2511409351848bcb76ea408740f815f9fa5230b9",
-    "current_task_is_not_fresh_task_evidence": true
+    "commit_at_last_remote_check": "dc4c5f09f1cb2a40eb191ff02ece2c607446a839"
   },
   "restricted_configuration": {
     "status": "SAVED_DRAFT_NOT_PUBLISHED",
+    "draft_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgdraft_8e2a910f6fb8819f9703cc9b44a94553",
     "draft_revision": 2,
+    "base_version_id": "cecfgver_6b33c0fdea8c819f81288222f6255715",
     "policy": "restricted",
     "allowed_domains": [
       "ffmpeg.skartsacademy.com",
@@ -28,16 +29,9 @@
       "pypi.org",
       "files.pythonhosted.org"
     ],
-    "required_owner_action": "Review and publish the saved EDITROOM configuration in Cloud environment settings, then start a separate fresh task."
+    "requires_publish": true,
+    "required_owner_action": "Review the saved EDITROOM draft in Settings -> Codex Cloud -> Environments and choose Save for future chats; start a fresh task afterward."
   },
-  "fresh_task_checks_required": [
-    "EDITROOM checkout and intended remote commit",
-    "three installed skills",
-    "Python, FFmpeg, FFprobe, and locked dependencies",
-    "restricted egress enforcement and required host access",
-    "synthetic six-clip preparation and integration tests",
-    "worker status only if separately authorized and safe",
-    "Google connector read-only operations only if an authorized connector is available"
-  ],
-  "historical_evidence_note": "Earlier worker and Google reads were made before the confirmed OAuth exposure directive. They are historical only and do not establish current connector access or incident remediation."
+  "fresh_restricted_task_verified": false,
+  "historical_evidence_note": "The current task runtime is running and its runtime checks are recorded separately. Because published egress remains unrestricted, this is not evidence of a fresh task from a restricted published configuration."
 }

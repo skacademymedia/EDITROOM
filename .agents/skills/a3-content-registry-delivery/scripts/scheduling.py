@@ -70,8 +70,13 @@ def allocate(target, rows, accounts, identity, pinned=None, horizon=60):
         if pinned and pinned != existing:
             raise ValueError("Existing date conflicts with saved allocation")
         pinned = existing
-    if pinned and (pinned.weekday() == 6 or pinned < target):
+    if pinned and pinned.weekday() == 6:
         raise ValueError("Saved allocation violates the scheduling contract")
+    # Existing matching records pin reconciliation to their original date;
+    # they are not a new allocation even when the date predates the target.
+    # A stale journal pin without matching rows still requires review.
+    if pinned and pinned < target and not own:
+        raise ValueError("Saved allocation predates the target without existing records")
     for offset in range(1 if pinned else horizon + 1):
         day = pinned or target + timedelta(days=offset)
         if day.weekday() == 6:

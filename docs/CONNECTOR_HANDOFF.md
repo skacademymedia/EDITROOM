@@ -8,6 +8,8 @@ Use the native authorized connector in the agent layer when available. The agent
 
 The envelope schema is `a3-agent-google-handoff/v1`. Its input shape is exercised by `tests/test_connector_handoff.py`. The adapter accepts CCE, CSE, Account Registry and Content Registry rows as header-keyed objects, with their verified spreadsheet IDs, tab names, CCE gid and destination timezone. It requires a connector snapshot reference and timezone-aware capture time. It rejects prohibited credential fields without echoing their values.
 
+For Skill 03 reconciliation, existing matching rows pin the existing allocation date. Historical or consumed rows with a different posting time are reported in `preserved[].discrepancies` and are never rewritten. A current active time mismatch, duplicate logical key, split date, unknown status or capacity conflict remains a review failure. The rule only relaxes comparison of `POSTING_TIME` for rows whose date is before the current local day or whose status is in the configured consumed-status set.
+
 Run the handoff after the agent has created the JSON snapshot and Skill 02 evidence files:
 
 ```sh
@@ -36,14 +38,16 @@ Probe the materialized files:
 
 The probe requires an actual regular local file and reports byte size, SHA-256, FFprobe streams and duration. It rejects URIs and missing paths. No actual Drive media bytes were available in this task, so real source video/narration materialization remains pending.
 
-### Owner-assisted Phase 01 test inputs
+### Consolidated owner-assisted attachment checklist
 
-The owner supplied these authorized Drive references for the next local media probe. Only the names and IDs are known from the handoff; MIME type, byte size, checksum, duration, and local path remain unverified until the owner provides the files:
+The owner supplied these authorized Drive references. A previous test reported video and narration stream metadata, but this task has no local files and no exact byte sizes or SHA-256 values. Current style/source binding and current metadata still require a fresh CCE/CSE snapshot:
 
 | Role | Expected filename | Drive file ID | Metadata state |
 | --- | --- | --- | --- |
-| Source video | `S1_S1.mp4` | `1w1x03E6nBhC_FuvnPaZEfMitDblhJhti` | Unverified |
-| Narration | `OFFER_001_IDENTIFICATION.mp3` | `17THMQmdE9P08PWtXcfjE3TYABvSeSBWW` | Unverified |
+| Candidate source video | `S1_S1.mp4` | `1w1x03E6nBhC_FuvnPaZEfMitDblhJhti` | Prior test reported H.264 720x1280, AAC, about 5.034667 s; current local probe and style binding pending |
+| Candidate narration | `OFFER_001_IDENTIFICATION.mp3` | `17THMQmdE9P08PWtXcfjE3TYABvSeSBWW` | Prior test reported mono MP3, about 24.672 s; matching offer and current local probe pending |
+
+The selected style requires six ordered source clips and its matching narration. One listed video is not evidence of a complete six-clip input. Resolve and attach the exact six Drive IDs from the current matching style snapshot. For a future four-style pilot, deduplicate the union of video IDs across all four current style rows and attach each byte file once; attach a narration once only when the current source identities establish that it is shared. Historical evidence counts 24 source-video IDs registry-wide, but does not identify the current pilot's four-style union.
 
 For the owner-assisted test, download each file using the authorized Google Drive connector and attach the resulting bytes to the task. Automatic Drive transfer is not required or qualified. Once attached, materialize the Sediment attachment IDs with the workspace's `download_file` capability and run `a3_media_probe.py`; do not pass Drive IDs or links to the probe.
 

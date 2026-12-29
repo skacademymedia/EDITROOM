@@ -22,7 +22,7 @@ from a3_build_delivery_input import build_from_binding
 from deliver import (ACCOUNT_REGISTRY, CCE, CSE, DEST, FOLDER, validate_config)
 from input_identity import STYLES
 from registry_records import HEADERS, build_records, mapped_rows, missing_records, source_records
-from scheduling import TIMES, allocate, ist_date, target_date
+from scheduling import IST, TIMES, allocate, ist_date, target_date
 from seo_metadata import document_id, extract
 sys.path.insert(0, str(ROOT / ".agents/skills/a3-editorial-intelligence/scripts"))
 from validate_decision import validate as validate_editorial_decision
@@ -291,6 +291,12 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
         destination_timezone_value = properties.get("timeZone")
     destination_timezone = normalized_timezone(destination_timezone_value)
     existing_rows = selected_rows(destination, HEADERS, "Content Registry")
+    existing_content_rows = [row for row in existing_rows
+                             if row.get("CONTENT_ID") == identity["content_id"]
+                             and row.get("OFFER_ID") == identity["offer_id"]]
+    if any(row.get("STYLE_ID") not in STYLES or row.get("PE_ACCOUNT_ID") not in accounts
+           for row in existing_content_rows):
+        raise ValueError("Existing content set contains an unrecognized style or account")
     folder = envelope.get("output_folder")
     if not isinstance(folder, dict) or (
         folder.get("id"), folder.get("mime_type", folder.get("mimeType"))
@@ -352,7 +358,8 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
     allocated = allocate(target, existing_rows, accounts, delivery_input)
     links = {style: f"UNVERIFIED:{style}" for style in STYLES}
     records = build_records(delivery_input, accounts, allocated, links, seo)
-    missing, preserved = missing_records(existing_rows, records, ())
+    missing, preserved = missing_records(existing_rows, records, (),
+                                         historical_before=captured_at.astimezone(IST).date())
 
     return {
         "schema_version": "a3-skill03-connector-context/v1",
@@ -383,6 +390,7 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
             "record_count": len(records),
             "missing_count": len(missing),
             "preserved_count": len(preserved),
+            "historical_discrepancy_count": sum(bool(row.get("discrepancies")) for row in preserved),
             "records": records,
             "next_step": "Agent must use its authorized connector for any later read or delivery operation; Python did not call a connector.",
         },

@@ -1,0 +1,27 @@
+{
+  "observed_at_utc": "2026-12-29T15:22:37Z",
+  "origin": "https://ffmpeg.skartsacademy.com",
+  "checks": {
+    "public_GET_health": 200,
+    "anonymous_GET_v1_status": 401,
+    "authenticated_GET_v1_status": 200,
+    "service_identity": "a3-cce-edit-room"
+  },
+  "capabilities": [
+    "asynchronous_render_execution",
+    "bounded_asset_upload",
+    "bounded_digest_verified_asset_ingest",
+    "health",
+    "idempotent_job_submission",
+    "job_status",
+    "render_request_validation",
+    "safe_failed_stage_retry",
+    "status",
+    "verified_artifact_download"
+  ],
+  "worker_image_identity_exposed": false,
+  "ffmpeg_or_libass_versions_exposed": false,
+  "libass_font_selection_evidence_exposed": false,
+  "production_job_submissions": 0,
+  "worker_token_or_authorization_header_recorded": false
+}

@@ -199,6 +199,33 @@ class ConnectorHandoffTests(unittest.TestCase):
             self.assertEqual(result["plan"]["missing_count"], 8)
             self.assertEqual(result["plan"]["preserved_count"], 8)
 
+    def test_historical_0900_1300_1700_2100_set_is_preserved_in_plan(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            envelope = connector_fixture(root)
+            expected = normalize(envelope, root)["plan"]["records"]
+            old_times = {"STYLE_01": "09:00", "STYLE_02": "13:00",
+                         "STYLE_03": "17:00", "STYLE_04": "21:00"}
+            for row in expected:
+                row["CONTENT_DATE"] = "2027-01-04"
+                row["POSTING_TIME"] = old_times[row["STYLE_ID"]]
+            envelope["destination"]["rows"] = expected
+            result = normalize(envelope, root)["plan"]
+            self.assertEqual(result["allocated_date"], "2027-01-04")
+            self.assertEqual(result["missing_count"], 0)
+            self.assertEqual(result["preserved_count"], 16)
+            self.assertEqual(result["historical_discrepancy_count"], 12)
+
+    def test_existing_record_with_unknown_style_or_account_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            envelope = connector_fixture(root)
+            row = normalize(envelope, root)["plan"]["records"][0]
+            row["STYLE_ID"] = "STYLE_99"
+            envelope["destination"]["rows"] = [row]
+            with self.assertRaisesRegex(ValueError, "unrecognized style or account"):
+                normalize(envelope, root)
+
     def test_secret_field_rejected_without_echoing_value(self):
         with tempfile.TemporaryDirectory() as temp:
             envelope = connector_fixture(Path(temp))

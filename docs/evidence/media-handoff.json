@@ -1,31 +1,72 @@
 {
-  "status": "OWNER_ATTACHMENT_REQUIRED",
-  "automatic_drive_transfer_qualified": false,
-  "items": [
+  "automatic_transfer_status": "NOT_QUALIFIED",
+  "owner_assisted_transfer_status": "ATTACH_ACTUAL_BYTES_FOR_LOCAL_PROBE",
+  "six_clip_binding_status": "PENDING_CURRENT_CCE_SOURCE_SNAPSHOT_AND_FIVE_MORE_IDS",
+  "four_style_source_discovery_status": "PENDING_CURRENT_CCE_SOURCE_SNAPSHOT",
+  "current_task_local_files_present": false,
+  "current_verified_items": [],
+  "previously_supplied_items": [
     {
-      "role": "source_video",
+      "role": "candidate_source_video",
       "expected_filename": "S1_S1.mp4",
       "drive_file_id": "1w1x03E6nBhC_FuvnPaZEfMitDblhJhti",
-      "mime_type": null,
-      "size_bytes": null,
-      "sha256": null,
-      "duration_seconds": null,
-      "local_path": null,
-      "metadata_status": "NOT_VERIFIED"
+      "style_binding": "NOT_CURRENTLY_VERIFIED",
+      "current_local_path": null,
+      "current_size_bytes": null,
+      "current_sha256": null,
+      "previous_test_reported_metadata": {
+        "video_codec": "h264",
+        "width": 720,
+        "height": 1280,
+        "audio_codec": "aac",
+        "duration_seconds_approx": 5.034667,
+        "previous_test_reported_match_to_drive_metadata": true,
+        "exact_size_and_sha256": "not supplied in current task"
+      }
     },
     {
-      "role": "narration",
+      "role": "candidate_narration",
       "expected_filename": "OFFER_001_IDENTIFICATION.mp3",
       "drive_file_id": "17THMQmdE9P08PWtXcfjE3TYABvSeSBWW",
-      "mime_type": null,
-      "size_bytes": null,
-      "sha256": null,
-      "duration_seconds": null,
-      "local_path": null,
-      "metadata_status": "NOT_VERIFIED"
+      "style_binding": "MATCHING_OFFER_REQUIRES_CURRENT_CSE_CCE_CONFIRMATION",
+      "current_local_path": null,
+      "current_size_bytes": null,
+      "current_sha256": null,
+      "previous_test_reported_metadata": {
+        "codec": "mp3",
+        "channels": 1,
+        "duration_seconds_approx": 24.672,
+        "previous_test_reported_match_to_drive_metadata": true,
+        "exact_size_and_sha256": "not supplied in current task"
+      }
     }
   ],
-  "owner_action": "Download both authorized files through the Google Drive connector and attach the bytes to the task for local probing.",
+  "attachment_checklist": {
+    "one_style_test": {
+      "source_videos_required": 6,
+      "source_video_ids_verified_from_current_snapshot": 0,
+      "source_video_ids_still_to_resolve": 6,
+      "narration_required": 1,
+      "narration_id_candidate": "17THMQmdE9P08PWtXcfjE3TYABvSeSBWW",
+      "narration_identity_requires_current_snapshot": true
+    },
+    "four_style_pilot": {
+      "unique_video_ids": null,
+      "unique_narration_ids": null,
+      "deduplicate_by_drive_file_id_after_current_snapshot": true,
+      "do_not_assume_cross_style_clip_reuse": true,
+      "do_not_download_shared_narration_more_than_once_when_identity_matches": true,
+      "historical_registry_wide_video_id_count": 24,
+      "historical_count_is_not_current_pilot_mapping": true
+    }
+  },
+  "owner_assisted_procedure": [
+    "Use the authorized Google Drive connector to download the exact file bytes for the source IDs in a current sanitized CCE/CSE handoff.",
+    "Do not attach a Drive reference, metadata object, or signed URL in place of bytes.",
+    "Attach the deduplicated video and narration files to the task under /workspace/attachments/ using their canonical filenames or a stable Drive-ID suffix.",
+    "After attachment, run scripts/a3_media_probe.py for each file and retain size, SHA-256, FFprobe stream and duration evidence.",
+    "Bind all six video IDs, local paths and approved trim frames from the actual editorial decision; do not invent missing trims."
+  ],
   "probe_commands_after_attachment": [
     ".venv/bin/python scripts/a3_media_probe.py --kind video --path /workspace/attachments/S1_S1.mp4",
     ".venv/bin/python scripts/a3_media_probe.py --kind narration --path /workspace/attachments/OFFER_001_IDENTIFICATION.mp3"

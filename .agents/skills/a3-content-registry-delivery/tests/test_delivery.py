@@ -171,6 +171,26 @@ class CalendarTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             allocate(date(2027, 1, 11), rows, list("abcd"), {"content_id": "x", "offer_id": "y"})
 
+    def test_existing_historical_allocation_remains_pinned(self):
+        rows = [{"CONTENT_ID": "x", "OFFER_ID": "y", "PE_ACCOUNT_ID": "a",
+                 "CONTENT_DATE": "2027-01-04", "POSTING_TIME": "13:00"}]
+        self.assertEqual(allocate(date(2027, 1, 11), rows, list("abcd"),
+                                  {"content_id": "x", "offer_id": "y"}), date(2027, 1, 4))
+
+    def test_stale_journal_pin_without_matching_records_rejected(self):
+        with self.assertRaisesRegex(ValueError, "without existing records"):
+            allocate(date(2027, 1, 11), [], list("abcd"), {"content_id": "x", "offer_id": "y"},
+                     pinned=date(2027, 1, 4))
+
+    def test_existing_group_capacity_is_not_overbooked(self):
+        rows = [{"CONTENT_ID": "x", "OFFER_ID": "y", "PE_ACCOUNT_ID": account,
+                 "CONTENT_DATE": "2027-01-04", "POSTING_TIME": "09:00"}
+                for account in "aaaa"]
+        rows.extend({"CONTENT_ID": "z", "OFFER_ID": "z", "PE_ACCOUNT_ID": "a",
+                     "CONTENT_DATE": "2027-01-04", "POSTING_TIME": "12:00"} for _ in range(1))
+        with self.assertRaisesRegex(ValueError, "No common capacity"):
+            allocate(date(2027, 1, 11), rows, list("abcd"), {"content_id": "x", "offer_id": "y"})
+
 
 class MetadataTests(unittest.TestCase):
     def test_observed_example(self):
@@ -274,6 +294,46 @@ class DeliveryTests(unittest.TestCase):
         self.assertTrue(result["provisional_links"])
         self.assertEqual((self.api.uploads, self.api.appends), (0, 0))
         self.assertFalse(self.state.exists())
+
+    def test_historical_0900_1300_1700_2100_set_is_preserved(self):
+        self.execute()
+        self.state.unlink()
+        historical_times = {"STYLE_01": "09:00", "STYLE_02": "13:00",
+                            "STYLE_03": "17:00", "STYLE_04": "21:00"}
+        for row in self.api.rows:
+            row["CONTENT_DATE"] = "2027-01-04"
+            row["POSTING_TIME"] = historical_times[row["STYLE_ID"]]
+        result = self.execute("plan")
+        self.assertEqual(result["allocated_date"], "2027-01-04")
+        self.assertEqual(result["missing_count"], 0)
+        self.assertEqual(len(result["preserved"]), 16)
+        discrepancies = [p for p in result["preserved"] if p["discrepancies"]]
+        self.assertEqual(len(discrepancies), 12)
+        self.assertEqual({d["field"] for p in discrepancies for d in p["discrepancies"]},
+                         {"POSTING_TIME"})
+        self.assertEqual((self.api.uploads, self.api.appends), (4, 1))
+
+    def test_active_allocation_time_mismatch_requires_review(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"fake:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        existing = [copy.deepcopy(expected[0])]
+        existing[0]["POSTING_TIME"] = "13:00"
+        with self.assertRaisesRegex(ValueError, "conflicts in POSTING_TIME"):
+            missing_records(existing, expected, historical_before=date(2027, 1, 8))
+
+    def test_consumed_time_mismatch_is_preserved(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"fake:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        existing = [copy.deepcopy(expected[0])]
+        existing[0].update(POSTING_TIME="13:00", STATUS="POSTED")
+        missing, preserved = missing_records(existing, expected, ("POSTED",),
+                                              historical_before=date(2027, 1, 8))
+        self.assertEqual(len(missing), 15)
+        self.assertEqual(preserved[0]["status"], "POSTED")
+        self.assertEqual(preserved[0]["discrepancies"],
+                         [{"field": "POSTING_TIME", "expected": "09:00", "observed": "13:00"}])
 
     def test_friday_delivery(self):
         result = self.execute()

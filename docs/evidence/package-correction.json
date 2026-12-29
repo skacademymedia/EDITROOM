@@ -1,0 +1,24 @@
+{
+  "package": "a3-content-registry-delivery",
+  "correction_reason": "Historical matching allocations and consumed records were treated as new scheduling conflicts; regression tests now preserve and report historical posting-time discrepancies.",
+  "original_package_provenance": "docs/PACKAGE_PROVENANCE.json remains unchanged and records the received package inventory.",
+  "changed_package_files": [
+    {
+      "path": ".agents/skills/a3-content-registry-delivery/scripts/scheduling.py",
+      "source_package_sha256": "4fae94281cc7ac5267cd1e944dff0bb2dd9df55b2258d666be7352b2cba5ff14",
+      "corrected_sha256": "dccd5d04908ea9d1090323f0ed6781a20064b61011dddc36183ba440704f1c92"
+    },
+    {
+      "path": ".agents/skills/a3-content-registry-delivery/scripts/registry_records.py",
+      "source_package_sha256": "8f7bbafc393dc40549780514c29ffc5419af41bcafcf1d40769914a72036261a",
+      "corrected_sha256": "35c46fc72872836f618f8d4bda3aa5aaa9e0ec2e992099784f43bc5012bf3432"
+    },
+    {
+      "path": ".agents/skills/a3-content-registry-delivery/tests/test_delivery.py",
+      "source_package_sha256": "ac507cc962678bbbcb4b6becf1008a67a870245734bdaafc8dd2a7f0feaba9ca",
+      "corrected_sha256": "da940d1868dc69e2442e914cbdce1c427f38064df8d31138c03da1ad8d6951c2"
+    }
+  ],
+  "regression_test_count": 65,
+  "live_registry_writes": 0
+}

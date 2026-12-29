@@ -54,7 +54,7 @@ def build_records(identity, accounts, day, links, seo):
     return records
 
 
-def missing_records(existing, expected, consumed_statuses=()):
+def missing_records(existing, expected, consumed_statuses=(), historical_before=None):
     index = {}
     for row in existing:
         key = record_key(row)
@@ -68,6 +68,7 @@ def missing_records(existing, expected, consumed_statuses=()):
         if actual is None:
             missing.append(wanted)
             continue
+        discrepancies = []
         for field in HEADERS:
             if field in ("COMPLETED_AT", "COMPLETION_EVIDENCE"):
                 continue
@@ -80,6 +81,15 @@ def missing_records(existing, expected, consumed_statuses=()):
                 if value not in ("REEL", *consumed_statuses):
                     raise ValueError("Existing destination status is not recognized")
             elif ("" if value is None else value) != wanted[field]:
-                raise ValueError(f"Existing destination record conflicts in {field}")
-        preserved.append({"key": key, "row": actual.get("_row"), "status": actual.get("STATUS")})
+                historical = (field == "POSTING_TIME" and
+                              (actual.get("STATUS") in consumed_statuses or
+                               (historical_before is not None and
+                                decode_date(actual.get("CONTENT_DATE")) < historical_before)))
+                if historical:
+                    discrepancies.append({"field": field, "expected": wanted[field],
+                                          "observed": "" if value is None else value})
+                else:
+                    raise ValueError(f"Existing destination record conflicts in {field}")
+        preserved.append({"key": key, "row": actual.get("_row"), "status": actual.get("STATUS"),
+                          "discrepancies": discrepancies})
     return missing, preserved

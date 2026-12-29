@@ -141,7 +141,8 @@ def run(mode, data, config, state_path, api, clock, approval_hash=None, write_gu
             raise ValueError("Existing registry records lack a verified matching Drive file")
     provisional = {sid: (item["link"] if item else f"UNVERIFIED:{sid}") for sid, item in found.items()}
     records = build_records(data, accounts, allocated, provisional, seo)
-    missing, preserved = missing_records(rows, records, config.get("consumed_statuses", []))
+    missing, preserved = missing_records(rows, records, config.get("consumed_statuses", []),
+                                         historical_before=today)
     preview = {"mode": mode, "content_id": data["content_id"], "offer_id": data["offer_id"],
                "target_date": target.isoformat(), "allocated_date": allocated.isoformat(),
                "delay_reason": "existing capacity" if allocated != target else None,
@@ -174,7 +175,8 @@ def run(mode, data, config, state_path, api, clock, approval_hash=None, write_gu
         raise ValueError("Source or account binding changed during delivery")
     api.validate_status_rule(DEST, config["destination_tab"], headers)
     allocate(target, rows, accounts, data, pinned=allocated)
-    missing, preserved = missing_records(rows, records, config.get("consumed_statuses", []))
+    missing, preserved = missing_records(rows, records, config.get("consumed_statuses", []),
+                                         historical_before=clock.astimezone(IST).date())
     if missing:
         write_guard()
         journal.data["write_intent_keys"] = [[r[k] for k in ("CONTENT_ID", "OFFER_ID", "STYLE_ID", "PE_ACCOUNT_ID")] for r in missing]
