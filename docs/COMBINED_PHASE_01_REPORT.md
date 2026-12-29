@@ -2,13 +2,15 @@
 
 ## Scope and repository
 
-This correction preserves the three approved skill trees and existing worker and Google bindings, with a documented Skill 03 reconciliation correction for the confirmed historical allocation defect. Repository identity is `skacademymedia/EDITROOM`, branch `main`; the checkout was clean before this correction. At start of this cycle, local `HEAD`, fetched `origin/main`, and GitHub `main` all matched at `dc4c5f09f1cb2a40eb191ff02ece2c607446a839`. No changes were made to `skmedia`.
+This correction preserves the three approved skill trees and existing worker and Google bindings, with documented Skill 03 reconciliation corrections for historical allocation and `CONTENT_NAME` compatibility. Repository identity is `skacademymedia/EDITROOM`, branch `main`; the checkout was clean before this correction. At start of this cycle, local `HEAD` and GitHub `main` matched at `8894240cd9b9db6fa47b52f8937d48e26a67cec5`. No changes were made to `skmedia`.
 
 ## Root cause and correction
 
 The reported historical allocation failure came from two adjacent Skill 03 checks. `scheduling.allocate()` rejected a matching existing allocation when its pinned date was before the current target. Then `registry_records.missing_records()` treated a historical `POSTING_TIME` mismatch as a new active conflict. Both paths now preserve the existing date and report historical or consumed time discrepancies without rewriting rows. A stale journal pin without matching existing rows still fails. Active mismatches, split dates, duplicate keys, unrecognized statuses, and occupied capacity remain blocking. Tests cover the reported 09:00/13:00/17:00/21:00 historical fixture, current mismatch, consumed mismatch, and capacity conflict. New allocations still use 09:00/12:00/15:00/18:00 IST.
 
 No current registry connector is available in this task, so the reported 16 live rows could not be read or classified by identity, date, account, status, or consumption. The historical fixture is synthetic. No production row was read or changed.
+
+The `CONTENT_NAME` correction preserves descriptive titles on existing records that match the logical identity key (`CONTENT_ID`, `OFFER_ID`, `STYLE_ID`, `PE_ACCOUNT_ID`). New records continue to use the approved source `CONTENT_TYPE` mapping. Verified media links remain part of conflict checking; a plan-only `UNVERIFIED:` placeholder does not conflict with or replace an existing delivery link. Tests cover descriptive titles, matching delivery, identity mismatch, verified media conflict, duplicate prevention and consumed records.
 
 ## Three-skill path and source binding
 
@@ -36,12 +38,12 @@ Historical evidence once observed the output folder as readable with `can_add_ch
 - Skill 02 editorial validator: PASS.
 - Six-clip synthetic preparation: PASS, `PREPARED`, 6 clips, worker calls 0, production renders 0.
 - Skill 03 schema and synthetic qualification: PASS; fake API only, 4 test uploads, 16 test records, recovery/reconciliation passed, live writes 0.
-- Skill 03 package tests: 65 passed, 0 failed.
-- Repository tests: 30 passed, 0 failed.
+- Skill 03 package tests: 69 passed, 0 failed.
+- Repository tests: 31 passed, 0 failed.
 - Worker checks: 3 expected HTTP outcomes passed; no worker job submitted.
 - `compileall`, pinned dependency `pip check`, and `git diff --check`: PASS after correction.
-- Combined test count: 95 passed, 0 failed across the Skill 03 and repository suites.
-- Secret-safe checks: no secret values were read; a staged-diff scan is required before commit.
+- Combined test count: 100 passed, 0 failed across the Skill 03 and repository suites.
+- Secret-safe checks: no secret values were read; reviewed the change diff manually because no repository secret scanner is installed.
 
 ## Owner action checklist
 

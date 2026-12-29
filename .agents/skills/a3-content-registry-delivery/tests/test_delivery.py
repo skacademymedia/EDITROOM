@@ -322,6 +322,51 @@ class DeliveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicts in POSTING_TIME"):
             missing_records(existing, expected, historical_before=date(2027, 1, 8))
 
+    def test_descriptive_existing_title_is_preserved_for_matching_delivery(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"verified-drive:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        actual = copy.deepcopy(expected[0])
+        actual["CONTENT_NAME"] = "Desk Work Neck Pain - Identification"
+        missing, preserved = missing_records([actual], expected[:1])
+        self.assertEqual(missing, [])
+        self.assertEqual(len(preserved), 1)
+        self.assertEqual(actual["CONTENT_NAME"], "Desk Work Neck Pain - Identification")
+
+    def test_verified_media_identity_conflict_requires_review(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"verified-drive:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        actual = copy.deepcopy(expected[0])
+        actual["CONTENT_NAME"] = "Desk Work Neck Pain - Identification"
+        actual["MEDIA_LINK"] = "verified-drive:other"
+        with self.assertRaisesRegex(ValueError, "conflicts in MEDIA_LINK"):
+            missing_records([actual], expected[:1])
+
+    def test_connector_placeholder_media_preserves_matching_existing_delivery(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"UNVERIFIED:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        actual = copy.deepcopy(expected[0])
+        actual["CONTENT_NAME"] = "Desk Work Neck Pain - Identification"
+        actual["MEDIA_LINK"] = "https://drive.google.com/file/d/verified-existing"
+        actual["STATUS"] = "POSTED"
+        missing, preserved = missing_records([actual], expected[:1], ("POSTED",))
+        self.assertEqual(missing, [])
+        self.assertEqual(preserved[0]["status"], "POSTED")
+        self.assertEqual(actual["CONTENT_NAME"], "Desk Work Neck Pain - Identification")
+        self.assertEqual(actual["MEDIA_LINK"], "https://drive.google.com/file/d/verified-existing")
+
+    def test_different_logical_identity_is_not_a_matching_delivery(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"verified-drive:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        other = copy.deepcopy(expected[0])
+        other["OFFER_ID"] = "different-offer"
+        missing, preserved = missing_records([other], expected[:1])
+        self.assertEqual(missing, expected[:1])
+        self.assertEqual(preserved, [])
+
     def test_consumed_time_mismatch_is_preserved(self):
         expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
                                  {style: f"fake:{style}" for style in STYLES},

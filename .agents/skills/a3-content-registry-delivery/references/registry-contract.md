@@ -13,7 +13,7 @@ Read destination Sheet1 by header. Require each field once. Write only complete 
 | PE_ACCOUNT_ID | Verified Posting Engine account ID |
 | CONTENT_DATE | Allocated IST date |
 | POSTING_TIME | Style time in IST |
-| CONTENT_NAME | Source CONTENT_TYPE |
+| CONTENT_NAME | Source CONTENT_TYPE for new records; preserve the existing value when reconciling a matching record |
 | MEDIA_LINK | Verified Drive file link for this style |
 | CAPTION | Comment followed by the exact CTA |
 | CTA | Exact source keyword |

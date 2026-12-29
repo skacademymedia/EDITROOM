@@ -70,7 +70,15 @@ def missing_records(existing, expected, consumed_statuses=(), historical_before=
             continue
         discrepancies = []
         for field in HEADERS:
-            if field in ("COMPLETED_AT", "COMPLETION_EVIDENCE"):
+            if field in ("COMPLETED_AT", "COMPLETION_EVIDENCE", "CONTENT_NAME"):
+                # Existing titles are descriptive registry data. The source
+                # CONTENT_TYPE remains the value for newly created records,
+                # but it is not a reconciliation identity or replacement title.
+                continue
+            if field == "MEDIA_LINK" and str(wanted.get(field, "")).startswith("UNVERIFIED:"):
+                # Connector plan-only records carry no verified delivery link.
+                # Match by the logical row key and preserve the existing link;
+                # compare links whenever the proposed link is verified.
                 continue
             value = actual.get(field, "")
             if field == "CONTENT_DATE":

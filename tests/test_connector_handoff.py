@@ -199,6 +199,20 @@ class ConnectorHandoffTests(unittest.TestCase):
             self.assertEqual(result["plan"]["missing_count"], 8)
             self.assertEqual(result["plan"]["preserved_count"], 8)
 
+    def test_descriptive_content_name_and_existing_media_are_preserved(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            envelope = connector_fixture(root)
+            existing = copy.deepcopy(normalize(envelope, root)["plan"]["records"][0])
+            existing["CONTENT_NAME"] = "Desk Work Neck Pain - Identification"
+            existing["MEDIA_LINK"] = "https://drive.google.com/file/d/verified-existing"
+            envelope["destination"]["rows"] = [existing]
+            result = normalize(envelope, root)["plan"]
+            self.assertEqual(result["missing_count"], 15)
+            self.assertEqual(result["preserved_count"], 1)
+            self.assertEqual(existing["CONTENT_NAME"], "Desk Work Neck Pain - Identification")
+            self.assertEqual(existing["MEDIA_LINK"], "https://drive.google.com/file/d/verified-existing")
+
     def test_historical_0900_1300_1700_2100_set_is_preserved_in_plan(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
