@@ -36,6 +36,17 @@ Probe the materialized files:
 
 The probe requires an actual regular local file and reports byte size, SHA-256, FFprobe streams and duration. It rejects URIs and missing paths. No actual Drive media bytes were available in this task, so real source video/narration materialization remains pending.
 
+### Owner-assisted Phase 01 test inputs
+
+The owner supplied these authorized Drive references for the next local media probe. Only the names and IDs are known from the handoff; MIME type, byte size, checksum, duration, and local path remain unverified until the owner provides the files:
+
+| Role | Expected filename | Drive file ID | Metadata state |
+| --- | --- | --- | --- |
+| Source video | `S1_S1.mp4` | `1w1x03E6nBhC_FuvnPaZEfMitDblhJhti` | Unverified |
+| Narration | `OFFER_001_IDENTIFICATION.mp3` | `17THMQmdE9P08PWtXcfjE3TYABvSeSBWW` | Unverified |
+
+For the owner-assisted test, download each file using the authorized Google Drive connector and attach the resulting bytes to the task. Automatic Drive transfer is not required or qualified. Once attached, materialize the Sediment attachment IDs with the workspace's `download_file` capability and run `a3_media_probe.py`; do not pass Drive IDs or links to the probe.
+
 ## Automatic transfer capability
 
 The workspace's `download_file` capability can automatically copy a Sediment attachment into the execution workspace when given its `file_...` attachment ID. It does not accept Google Drive file IDs, Drive metadata, or signed URLs. This task has no native Google Drive connector/download tool, so automatic Drive-to-workspace byte transfer is unavailable here. The supported owner path is to download through the authorized Google Drive connector and attach the resulting video and narration files to the task; the agent can then use `download_file` on those attachments and run the media probe.

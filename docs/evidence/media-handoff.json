@@ -1,0 +1,33 @@
+{
+  "status": "OWNER_ATTACHMENT_REQUIRED",
+  "automatic_drive_transfer_qualified": false,
+  "items": [
+    {
+      "role": "source_video",
+      "expected_filename": "S1_S1.mp4",
+      "drive_file_id": "1w1x03E6nBhC_FuvnPaZEfMitDblhJhti",
+      "mime_type": null,
+      "size_bytes": null,
+      "sha256": null,
+      "duration_seconds": null,
+      "local_path": null,
+      "metadata_status": "NOT_VERIFIED"
+    },
+    {
+      "role": "narration",
+      "expected_filename": "OFFER_001_IDENTIFICATION.mp3",
+      "drive_file_id": "17THMQmdE9P08PWtXcfjE3TYABvSeSBWW",
+      "mime_type": null,
+      "size_bytes": null,
+      "sha256": null,
+      "duration_seconds": null,
+      "local_path": null,
+      "metadata_status": "NOT_VERIFIED"
+    }
+  ],
+  "owner_action": "Download both authorized files through the Google Drive connector and attach the bytes to the task for local probing.",
+  "probe_commands_after_attachment": [
+    ".venv/bin/python scripts/a3_media_probe.py --kind video --path /workspace/attachments/S1_S1.mp4",
+    ".venv/bin/python scripts/a3_media_probe.py --kind narration --path /workspace/attachments/OFFER_001_IDENTIFICATION.mp3"
+  ]
+}

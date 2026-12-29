@@ -1,24 +1,25 @@
 {
   "repository": "skacademymedia/EDITROOM",
   "branch": "main",
-  "implementation_commit": "4326e3652e72099408c938726fd86d2251a7bc88",
-  "local_commit_at_verification": "4326e3652e72099408c938726fd86d2251a7bc88",
-  "remote_commit_at_verification": "4326e3652e72099408c938726fd86d2251a7bc88",
+  "correction_commit": "4326e3652e72099408c938726fd86d2251a7bc88",
+  "correction_reachable_from_remote_main": true,
+  "local_commit_at_latest_git_check": "2511409351848bcb76ea408740f815f9fa5230b9",
+  "origin_main_at_latest_git_check": "2511409351848bcb76ea408740f815f9fa5230b9",
+  "remote_main_at_latest_git_check": "2511409351848bcb76ea408740f815f9fa5230b9",
+  "acceptance_sha_28f12b8_is_initial_root_ancestor": true,
   "verification_commands": [
     "git fetch origin main:refs/remotes/origin/main",
     "git rev-parse HEAD",
     "git rev-parse origin/main",
-    "git ls-remote origin refs/heads/main"
+    "git ls-remote origin refs/heads/main",
+    "git merge-base --is-ancestor 4326e3652e72099408c938726fd86d2251a7bc88 origin/main"
   ],
-  "push_result": "PASS",
-  "remote_files_verified_at_implementation_commit": [
+  "remote_files_verified": [
     ".agents/skills/a3-editorial-intelligence/SKILL.md",
     ".agents/skills/a3-ffmpeg-execution/SKILL.md",
     ".agents/skills/a3-content-registry-delivery/SKILL.md",
     "scripts/a3_connector_handoff.py",
     "scripts/a3_media_probe.py",
-    "tests/test_connector_handoff.py",
-    "tests/test_media_materialization.py",
     "docs/CONNECTOR_HANDOFF.md"
   ],
   "force_push": false,

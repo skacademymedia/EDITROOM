@@ -1,16 +1,16 @@
 {
   "status": "PENDING",
-  "reason": "The current managed Cloud instance is connected and running at spec revision 52, but it still enforces unrestricted egress. The saved restricted policy is a draft and has not been published. This instance does not establish a fresh task from the restricted configuration.",
+  "reason": "The current managed Cloud instance is connected and running at spec revision 55, but it still enforces unrestricted egress. The saved restricted policy is a draft and has not been published. This instance does not establish a fresh task from the restricted configuration.",
   "current_runtime": {
     "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
     "connectivity": "connected",
-    "observed_spec_revision": "52",
-    "source_config_version_id": "cecfgver_6b33271c4f54819f8800e8330822cd33",
-    "latest_published_config_version_id": "cecfgver_6b33271c4f54819f8800e8330822cd33",
+    "observed_spec_revision": "55",
+    "source_config_version_id": "cecfgver_6b332b0d0104819f95983e2732ce57bf",
+    "latest_published_config_version_id": "cecfgver_6b332b0d0104819f95983e2732ce57bf",
     "published_network_policy": "unrestricted",
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "commit_at_last_git_check": "9cb24a77673d965932dd71a73e52c6973b935358",
+    "commit_at_last_git_check": "2511409351848bcb76ea408740f815f9fa5230b9",
     "current_task_is_not_fresh_task_evidence": true
   },
   "restricted_configuration": {

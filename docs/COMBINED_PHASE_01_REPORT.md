@@ -4,13 +4,13 @@
 
 Repository: `skacademymedia/EDITROOM`, branch `main`. The three approved skill trees remain installed under `.agents/skills/`. No production render, worker job, Drive upload, registry write, social publication, or schedule activation was performed. `skmedia` was not changed.
 
-The prior correction was committed and pushed to `main`. The starting local `HEAD`, `origin/main`, and GitHub `refs/heads/main` matched at `781026551588fdfb00d92998d5c6ed9ce8a175fd`; the live-handoff implementation commit `4326e3652e72099408c938726fd86d2251a7bc88` was then pushed and verified on remote `main`.
+The prior correction was committed and pushed to `main`. Current local `HEAD`, `origin/main`, and GitHub `refs/heads/main` match at `2511409351848bcb76ea408740f815f9fa5230b9`. The reported acceptance SHA `28f12b856e7b962cd4d01f44a76a2d29d7db2c2b` is the initial root commit and is an ancestor of current remote `main`; correction commit `4326e3652e72099408c938726fd86d2251a7bc88` and the expected handoff commit `9cb24a77673d965932dd71a73e52c6973b935358` are also reachable from current remote `main`.
 
 ## Connector and media boundary
 
 `scripts/a3_connector_handoff.py` validates a structured snapshot supplied by an authorized agent connector and produces a plan-only Skill 03 context. It calls no MCP tool, reads no OAuth variable, and performs no external operations. The current tool catalog in this task has no Google connector, so the live connector-to-Python handoff has not been exercised against current Google data. It now binds a validated Skill 01 decision to CCE source IDs by exact source-reference mapping within the same style; local paths and trim offsets are included only when explicitly supplied and verified. Asia/Calcutta is normalized to Asia/Kolkata. Native Drive folder responses preserve absent trashed and permission facts as unknown; trashed folders are rejected.
 
-`scripts/a3_media_probe.py` verifies actual local bytes, size, SHA-256, FFprobe streams, and duration. No authorized Drive media bytes or local source video/narration were available. Connector metadata or a Drive reference is not treated as a download. `docs/CONNECTOR_HANDOFF.md` records automatic Sediment attachment materialization separately from unavailable direct Drive transfer.
+`scripts/a3_media_probe.py` verifies actual local bytes, size, SHA-256, FFprobe streams, and duration. No authorized Drive media bytes or local source video/narration were available. Connector metadata or a Drive reference is not treated as a download. `docs/evidence/media-handoff.json` records the two owner-supplied references and leaves all unobserved metadata null. Automatic Drive transfer is not required or qualified for the owner-assisted test.
 
 ## Security
 
@@ -31,7 +31,7 @@ No current authenticated Google read or worker authentication request was made d
 
 ## Cloud state
 
-Cloud spec 52 is published and still unrestricted. A restricted-egress configuration draft has been saved with the worker, required Google API, and pinned package-host domains. The draft is not published. A separate fresh task has not been verified. The exact owner action is to review and publish the saved EDITROOM draft in Cloud environment settings, then start a fresh task from that published revision.
+Cloud spec 55 is published and still unrestricted. Restricted-egress draft revision 2 is saved against the current published version, with the worker, required Google API, and pinned package-host domains. The draft is not published. A separate fresh task has not been verified. The exact owner action is to review and publish the saved EDITROOM draft in Cloud environment settings, then start a fresh task from that published revision.
 
 ## Production counts
 
