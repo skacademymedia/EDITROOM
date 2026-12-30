@@ -255,12 +255,16 @@ class ConnectorHandoffTests(unittest.TestCase):
             for row in expected:
                 row["CONTENT_DATE"] = "2027-01-04"
                 row["POSTING_TIME"] = old_times[row["STYLE_ID"]]
+                row["STATUS"] = "POSTING_TEST"
             envelope["destination"]["rows"] = expected
             result = normalize(envelope, root)["plan"]
             self.assertEqual(result["allocated_date"], "2027-01-04")
             self.assertEqual(result["missing_count"], 0)
             self.assertEqual(result["preserved_count"], 16)
-            self.assertEqual(result["historical_discrepancy_count"], 12)
+            self.assertEqual(result["historical_discrepancy_count"], 16)
+            self.assertEqual(result["historical_status_audit_count"], 16)
+            self.assertEqual({row["STATUS"] for row in envelope["destination"]["rows"]},
+                             {"POSTING_TEST"})
 
     def test_existing_record_with_unknown_style_or_account_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:

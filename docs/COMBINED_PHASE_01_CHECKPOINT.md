@@ -1,41 +1,44 @@
 # Combined Phase 01 Mission Checkpoint
 
+## Current result
+
+Repository: `skacademymedia/EDITROOM`, branch `main`. This correction started from verified local, fetched, and remote commit `0f2728393ac0aa0abf3dd676c7d6c71b221415f6`. The implementation changes are local pending final verification and publication.
+
+The plan-only reconciliation now preserves existing matching rows, descriptive `CONTENT_NAME`, caption, media link, and status. Caption differences are returned as structured review information. Historical unknown statuses and old posting times are audit-only in plan/reconcile, while delivery keeps strict status rules. Duplicate logical keys and verified-media conflicts still fail. `UNVERIFIED:` references are not considered verified media.
+
 ## Acceptance matrix
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| Repository and three skills | PASS | `skacademymedia/EDITROOM`, `main`; all three skill trees remain installed. At cycle start local/fetched/live main were `dc4c5f09f1cb2a40eb191ff02ece2c607446a839`. |
-| Scheduling root cause | PASS for synthetic regression | Historical matching allocations pin their existing date; historical/consumed time differences are reported and preserved. New allocations retain approved times. |
-| Skill 01 / Skill 02 | PASS on supplied/synthetic fixtures | Validators pass; six-clip preparation reports `PREPARED`, 6 clips, worker calls 0. Actual source binding awaits current live source IDs and local bytes. |
-| Skill 03 | PASS for synthetic plan and regression | 65 package tests pass; synthetic schema/plan/recovery pass. Actual live rows unavailable; historical 16-row classification remains pending. |
-| Live Google connector | PENDING | No Google connector tools are available in this task. No live registry, doc, folder or Drive read occurred. |
-| Media materialization | PENDING | Actual files absent. Automatic transfer not qualified. Owner attachment checklist is recorded in `docs/evidence/media-handoff.json`. |
-| Worker authentication | PASS | `/health` 200, anonymous `/v1/status` 401, authenticated `/v1/status` 200; service `a3-cce-edit-room`; read-only only. |
-| Worker font attestation | PENDING | Status does not expose worker image or selected font evidence; exact operator evidence is specified in report and Skill 02 worker contract. |
-| Output folder permission | UNKNOWN CURRENT | Historical snapshot reported `can_add_children=true`; current permission not verified. |
-| Cloud network policy | PASS FOR V1 | Current task startup checks pass on the latest published configuration. Unrestricted egress is explicitly authorized for v1; draft revision 7 also keeps unrestricted networking. Restrict before v2. |
-| OAuth incident | OPEN | Confirmed exposure remains under coordinated owner remediation. No shared OAuth variable read or changed. |
-| Production boundaries | PASS | render 0, worker jobs 0, Drive uploads 0, registry writes 0, schedule not activated. |
+| Three installed skills and approved contracts | PASS | Skill 01 validator, Skill 02 editorial validator and six-clip synthetic preparation; Skill 03 schema validator and synthetic qualification. |
+| Existing caption reconciliation | PASS | Sanitized regression fixture preserves the longer existing caption and plans unrelated missing records. |
+| Existing 16 Posting Engine rows | PASS for non-production qualification | Synthetic 16-row fixture preserves status, title, caption and media link; old posting times/statuses are audit information. No live rows were read or changed. |
+| Duplicate prevention, identity conflicts, recovery | PASS | Skill 03 package suite and repository integration suite. |
+| Worker read-only connectivity | PASS | Health 200, anonymous status 401, authenticated status 200; service identity `a3-cce-edit-room`; no jobs submitted. |
+| Cloud runtime | PASS for current task | Connected task observed on spec revision 73 from published configuration version `cecfgver_6b3459704d50819fae4e371c3b12601a`; unrestricted egress is the user-authorized v1 policy. |
+| Google read-only connector acceptance | PENDING | No Google connector tools are exposed in this task. The original Phase 01 fresh-task acceptance explicitly requires Google read access, so this live criterion remains open. |
+| Actual media materialization and real-input trim qualification | PENDING / Phase 02 prerequisite | No source media bytes are attached in this task. No real trim values were inferred. |
+| Worker font/image attestation | PENDING / Phase 02 prerequisite | Worker status does not expose image identity or selected font evidence. |
+| OAuth incident | OPEN | Confirmed prior OAuth exposure still needs coordinated owner remediation. Shared Google OAuth variables were not read or changed. |
+| Production boundaries | PASS | Production render 0; worker jobs 0; Drive uploads 0; registry writes 0; schedule not activated. |
 
-## Commands and results
+## Phase distinctions and prerequisites
+
+See [`COMBINED_PHASE_01_ACCEPTANCE.md`](COMBINED_PHASE_01_ACCEPTANCE.md) for the formal separation of Phase 01 engineering acceptance, Phase 02 controlled real-video pilot prerequisites, and production authorization prerequisites.
+
+## Verification commands
+
+Final command outcomes are recorded in the consolidated engineering report. Run the same checks locally with:
 
 ```text
-.venv/bin/python .agents/skills/a3-editorial-intelligence/scripts/validate_decision.py .agents/skills/a3-editorial-intelligence/evaluation/v5.3-reference-decision.json -> PASS
-.venv/bin/python .agents/skills/a3-ffmpeg-execution/scripts/editorial_validation.py .agents/skills/a3-ffmpeg-execution/examples/v5.3-reference-decision.json -> PASS
-.venv/bin/python tests/qualify_skill02_synthetic.py -> PASS; PREPARED, 6 clips, worker_calls=0, production_render_count=0
-.venv/bin/python .agents/skills/a3-content-registry-delivery/tests/validate_schema.py -> PASS
-.venv/bin/python .agents/skills/a3-content-registry-delivery/tests/qualify_synthetic.py -> PASS; fake API only, 4 uploads, 16 rows, retry/reconciliation passed, live writes=0
-.venv/bin/python -m unittest discover -s .agents/skills/a3-content-registry-delivery/tests -p 'test_*.py' -v -> 65 passed, 0 failed
-.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v -> 30 passed, 0 failed
-.venv/bin/python -m compileall -q scripts tests .agents/skills -> PASS
-.venv/bin/python -m pip check -> PASS
-git diff --check -> PASS after final edits
+.venv/bin/python -m unittest discover -s .agents/skills/a3-content-registry-delivery/tests -p 'test_*.py'
+.venv/bin/python -m unittest discover -s tests -p 'test_*.py'
+.venv/bin/python tests/qualify_skill02_synthetic.py
+.venv/bin/python .agents/skills/a3-editorial-intelligence/scripts/validate_decision.py .agents/skills/a3-editorial-intelligence/evaluation/v5.3-reference-decision.json
+.venv/bin/python .agents/skills/a3-ffmpeg-execution/scripts/editorial_validation.py .agents/skills/a3-ffmpeg-execution/examples/v5.3-reference-decision.json
+.venv/bin/python .agents/skills/a3-content-registry-delivery/tests/validate_schema.py
+.venv/bin/python .agents/skills/a3-content-registry-delivery/tests/qualify_synthetic.py
+.venv/bin/python -m compileall -q scripts tests .agents/skills
+.venv/bin/python -m pip check
+git diff --check
 ```
-
-## Next owner actions
-
-1. Before v2, set and publish the restricted network allowlist, then verify enforced egress in a fresh task.
-2. Use the authorized Google connector for a bounded read-only source and existing-record snapshot, including Account Registry, Docs and output-folder metadata. Export sanitized handoff JSON to this task; do not include credentials or signed URLs.
-3. Attach the current union of unique source video and narration files as local bytes; exact IDs beyond the two listed in the media manifest are not verified from the current snapshot.
-4. Complete coordinated owner remediation for the confirmed OAuth exposure.
-5. Obtain current worker image digest and `LIBASS_FONTSELECT` font hash evidence before any Phase 02 render authorization.

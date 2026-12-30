@@ -1,27 +1,27 @@
 {
-  "status": "CURRENT_TASK_STARTUP_PASS_RESTRICTED_EGRESS_PENDING",
+  "status": "CURRENT_TASK_STARTUP_PASS_V1_UNRESTRICTED",
   "current_runtime": {
     "environment_id": "ccarenv_b64_Y2NhcmVudl8wNzdlNTdhZjY2YTA4MTkxODJjZDczYTQzMTU1YzdjZQ",
     "connectivity": "connected",
     "observations_current": true,
-    "observed_spec_revision": "66",
-    "source_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d5086724819fbfb4f6ed34fffc1c",
-    "latest_published_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d5086724819fbfb4f6ed34fffc1c",
+    "observed_spec_revision": "73",
+    "source_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b3459704d50819fae4e371c3b12601a",
+    "latest_published_config_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b3459704d50819fae4e371c3b12601a",
     "published_network_policy": "unrestricted",
     "repository": "skacademymedia/EDITROOM",
     "branch": "main",
-    "commit_at_remote_check": "9ebca0c2af002eb9bba03264ce0a1d16698294a2",
+    "commit_at_remote_check": "0f2728393ac0aa0abf3dd676c7d6c71b221415f6",
     "start_skill_checks": {
       "skill01_reference_validation": "PASS",
       "skill02_editorial_validation": "PASS",
       "six_clip_synthetic_preparation": "PASS",
       "skill03_schema_and_synthetic_qualification": "PASS",
       "skill03_tests": {
-        "passed": 65,
+        "passed": 76,
         "failed": 0
       },
       "repository_tests": {
-        "passed": 30,
+        "passed": 36,
         "failed": 0
       },
       "compileall": "PASS",
@@ -40,14 +40,14 @@
   "restricted_egress_enforced": false,
   "live_google_connector_available": false,
   "authorized_source_media_attached": false,
-  "historical_evidence_note": "The current task matches the latest published version. Unrestricted egress is user-authorized for Edit Room v1; restrict egress when moving to v2.",
+  "historical_evidence_note": "Current task is connected on observed spec revision 73 from the latest published configuration. Unrestricted egress is user-authorized for Edit Room v1. This is not restricted-egress verification.",
   "saved_configuration_draft": {
-    "status": "SAVED_DRAFT_NOT_PUBLISHED_ALIGNS_WITH_V1_NETWORK_AUTHORIZATION",
+    "status": "HISTORICAL_SAVED_DRAFT_NOT_PUBLISHED",
     "draft_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgdraft_5153a31e08dc819f9484d45484d8448c",
     "draft_revision": 7,
     "base_version_id": "9c6385e65263a1b8885e9e7e5d5047ca511c30b50c548e6ffa9dd614ab59ccdb~cecfgver_6b33d5086724819fbfb4f6ed34fffc1c",
     "policy": "unrestricted",
     "requires_publish": true,
-    "required_owner_action": "No v1 egress action: the latest published configuration already enforces the user-authorized unrestricted mode. The saved draft is not published; review it only if its other settings are intended to replace the published configuration."
+    "required_owner_action": "This historical draft is not evidence of the current published configuration. Current published configuration is the source listed under current_runtime."
   }
 }

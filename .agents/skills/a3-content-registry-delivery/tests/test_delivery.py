@@ -323,14 +323,19 @@ class DeliveryTests(unittest.TestCase):
         for row in self.api.rows:
             row["CONTENT_DATE"] = "2027-01-04"
             row["POSTING_TIME"] = historical_times[row["STYLE_ID"]]
+            row["STATUS"] = "POSTING_TEST"
         result = self.execute("plan")
         self.assertEqual(result["allocated_date"], "2027-01-04")
         self.assertEqual(result["missing_count"], 0)
         self.assertEqual(len(result["preserved"]), 16)
         discrepancies = [p for p in result["preserved"] if p["discrepancies"]]
-        self.assertEqual(len(discrepancies), 12)
-        self.assertEqual({d["field"] for p in discrepancies for d in p["discrepancies"]},
-                         {"POSTING_TIME"})
+        self.assertEqual(len(discrepancies), 16)
+        self.assertEqual(sum(any(d["field"] == "POSTING_TIME" for d in p["discrepancies"])
+                             for p in result["preserved"]), 12)
+        self.assertEqual(result["historical_status_audit_count"], 16)
+        self.assertEqual({d["field"] for p in result["preserved"] for d in p["discrepancies"]},
+                         {"POSTING_TIME", "STATUS"})
+        self.assertEqual({row["STATUS"] for row in self.api.rows}, {"POSTING_TEST"})
         self.assertEqual((self.api.uploads, self.api.appends), (4, 1))
 
     def test_active_allocation_time_mismatch_requires_review(self):
@@ -376,6 +381,51 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(preserved[0]["status"], "POSTED")
         self.assertEqual(actual["CONTENT_NAME"], "Desk Work Neck Pain - Identification")
         self.assertEqual(actual["MEDIA_LINK"], "https://drive.google.com/file/d/verified-existing")
+
+    def test_caption_mismatch_is_reported_and_unrelated_missing_rows_still_plan(self):
+        self.execute()
+        self.api.rows = self.api.rows[:8]
+        for row in self.api.rows[:4]:
+            row["CAPTION"] = "Comment NECK and receive the guide in your inbox"
+        before = (self.api.uploads, self.api.appends)
+        result = self.execute("plan")
+        self.assertEqual(result["missing_count"], 8)
+        self.assertEqual(result["caption_discrepancy_count"], 4)
+        self.assertEqual(len(result["preserved"]), 8)
+        changes = [d for record in result["preserved"] for d in record["discrepancies"]]
+        self.assertEqual(len(changes), 4)
+        self.assertTrue(all(d["field"] == "CAPTION" and
+                            d["classification"] == "existing_caption_preserved" for d in changes))
+        self.assertTrue(all(row["CAPTION"] == "Comment NECK and receive the guide in your inbox"
+                            for row in self.api.rows[:4]))
+        self.assertEqual((self.api.uploads, self.api.appends), before)
+
+    def test_plan_preserves_existing_rows_with_unverified_media_marker(self):
+        first = self.execute("plan")
+        self.api.rows = copy.deepcopy(first["records"])
+        before = (self.api.uploads, self.api.appends)
+        second = self.execute("plan")
+        self.assertEqual(second["missing_count"], 0)
+        self.assertEqual(len(second["preserved"]), 16)
+        self.assertEqual({row["media_identity"] for row in second["preserved"]}, {"UNVERIFIED"})
+        self.assertEqual(second["verified_uploads"], {})
+        self.assertTrue(second["provisional_links"])
+        self.assertEqual((self.api.uploads, self.api.appends), before)
+
+    def test_historical_unknown_posting_test_status_is_audit_only_in_plan(self):
+        expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),
+                                 {style: f"UNVERIFIED:{style}" for style in STYLES},
+                                 {"caption": "caption", "cta": "cta", "hashtags": "#tag"})
+        expected[0]["CONTENT_DATE"] = "2027-01-04"
+        actual = copy.deepcopy(expected[0])
+        actual.update(CONTENT_DATE="2027-01-04", STATUS="POSTING_TEST", POSTING_TIME="13:00")
+        _, preserved = missing_records([actual], expected[:1], historical_before=date(2027, 1, 8),
+                                       audit_historical_statuses=True)
+        self.assertEqual(preserved[0]["status"], "POSTING_TEST")
+        self.assertEqual({item["field"] for item in preserved[0]["discrepancies"]},
+                         {"STATUS", "POSTING_TIME"})
+        with self.assertRaisesRegex(ValueError, "status is not recognized"):
+            missing_records([actual], expected[:1], historical_before=date(2027, 1, 8))
 
     def test_different_logical_identity_is_not_a_matching_delivery(self):
         expected = build_records(self.data, self.cfg["accounts"], date(2027, 1, 11),

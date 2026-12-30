@@ -54,7 +54,8 @@ def build_records(identity, accounts, day, links, seo):
     return records
 
 
-def missing_records(existing, expected, consumed_statuses=(), historical_before=None):
+def missing_records(existing, expected, consumed_statuses=(), historical_before=None,
+                    audit_historical_statuses=False):
     index = {}
     for row in existing:
         key = record_key(row)
@@ -69,6 +70,8 @@ def missing_records(existing, expected, consumed_statuses=(), historical_before=
             missing.append(wanted)
             continue
         discrepancies = []
+        historical_row = (historical_before is not None and
+                          decode_date(actual.get("CONTENT_DATE")) < historical_before)
         for field in HEADERS:
             if field in ("COMPLETED_AT", "COMPLETION_EVIDENCE", "CONTENT_NAME"):
                 # Existing titles are descriptive registry data. The source
@@ -87,17 +90,28 @@ def missing_records(existing, expected, consumed_statuses=(), historical_before=
                 value = decode_time(value)
             if field == "STATUS":
                 if value not in ("REEL", *consumed_statuses):
-                    raise ValueError("Existing destination status is not recognized")
+                    if audit_historical_statuses and historical_row:
+                        discrepancies.append({"field": "STATUS", "expected": "REEL",
+                                              "observed": "" if value is None else value,
+                                              "classification": "historical_status_audit"})
+                    else:
+                        raise ValueError("Existing destination status is not recognized")
+                continue
+            elif field == "CAPTION" and ("" if value is None else value) != wanted[field]:
+                discrepancies.append({"field": "CAPTION", "expected": wanted[field],
+                                      "observed": "" if value is None else value,
+                                      "classification": "existing_caption_preserved"})
             elif ("" if value is None else value) != wanted[field]:
                 historical = (field == "POSTING_TIME" and
                               (actual.get("STATUS") in consumed_statuses or
-                               (historical_before is not None and
-                                decode_date(actual.get("CONTENT_DATE")) < historical_before)))
+                               historical_row))
                 if historical:
                     discrepancies.append({"field": field, "expected": wanted[field],
                                           "observed": "" if value is None else value})
                 else:
                     raise ValueError(f"Existing destination record conflicts in {field}")
         preserved.append({"key": key, "row": actual.get("_row"), "status": actual.get("STATUS"),
+                          "media_identity": ("UNVERIFIED" if str(wanted.get("MEDIA_LINK", "")).startswith("UNVERIFIED:")
+                                             else "VERIFIED"),
                           "discrepancies": discrepancies})
     return missing, preserved

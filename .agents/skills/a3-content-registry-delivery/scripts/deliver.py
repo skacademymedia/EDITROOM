@@ -137,17 +137,24 @@ def run(mode, data, config, state_path, api, clock, approval_hash=None, write_gu
     for style in data["styles"]:
         sid = style["style_id"]
         found[sid] = inspect(api, FOLDER, data, style, journal.data["uploads"].get(sid))
-        if not found[sid] and any(r.get("STYLE_ID") == sid for r in existing):
+        if (mode in ("deliver", "reconcile") and not found[sid] and
+                any(r.get("STYLE_ID") == sid for r in existing)):
             raise ValueError("Existing registry records lack a verified matching Drive file")
     provisional = {sid: (item["link"] if item else f"UNVERIFIED:{sid}") for sid, item in found.items()}
     records = build_records(data, accounts, allocated, provisional, seo)
     missing, preserved = missing_records(rows, records, config.get("consumed_statuses", []),
-                                         historical_before=today)
+                                         historical_before=today,
+                                         audit_historical_statuses=mode in ("plan", "reconcile"))
     preview = {"mode": mode, "content_id": data["content_id"], "offer_id": data["offer_id"],
                "target_date": target.isoformat(), "allocated_date": allocated.isoformat(),
                "delay_reason": "existing capacity" if allocated != target else None,
                "completion_dates_ist": {s["style_id"]: ist_date(s["verified_at"]).isoformat() for s in data["styles"]},
                "seo": seo, "records": records, "missing_count": len(missing),
+               "caption_discrepancy_count": sum(
+                   d["field"] == "CAPTION" for item in preserved for d in item["discrepancies"]),
+               "historical_status_audit_count": sum(
+                   d.get("classification") == "historical_status_audit"
+                   for item in preserved for d in item["discrepancies"]),
                "preserved": preserved, "verified_uploads": {k: v for k, v in found.items() if v},
                "provisional_links": any(v is None for v in found.values())}
     if mode == "plan":

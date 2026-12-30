@@ -372,7 +372,8 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
     links = {style: f"UNVERIFIED:{style}" for style in STYLES}
     records = build_records(delivery_input, accounts, allocated, links, seo)
     missing, preserved = missing_records(existing_rows, records, (),
-                                         historical_before=captured_at.astimezone(IST).date())
+                                         historical_before=captured_at.astimezone(IST).date(),
+                                         audit_historical_statuses=True)
 
     return {
         "schema_version": "a3-skill03-connector-context/v1",
@@ -404,6 +405,11 @@ def normalize(envelope: dict, receipt_root: Path) -> dict:
             "missing_count": len(missing),
             "preserved_count": len(preserved),
             "historical_discrepancy_count": sum(bool(row.get("discrepancies")) for row in preserved),
+            "caption_discrepancy_count": sum(
+                d["field"] == "CAPTION" for row in preserved for d in row["discrepancies"]),
+            "historical_status_audit_count": sum(
+                d.get("classification") == "historical_status_audit"
+                for row in preserved for d in row["discrepancies"]),
             "records": records,
             "next_step": "Agent must use its authorized connector for any later read or delivery operation; Python did not call a connector.",
         },
